@@ -1,2 +1,2 @@
-/* Destination for old /store/ links. Coach's Picks now lives on achallengetomove.com. */
-window.COACH_STOREFRONT_URL = 'https://achallengetomove.com/#coachs-picks';
+/* Destination for old /store/ links. Coach's Picks now lives at /picks/ on this site. */
+window.COACH_STOREFRONT_URL = '/picks/';
