@@ -12,9 +12,10 @@
 
 /* hero */
 .fd-hero{display:grid;gap:36px;align-items:center;padding:clamp(24px,5vw,64px) var(--pad) var(--sec);max-width:1300px;margin:0 auto}
-.fd-hero h1{font:400 clamp(58px,10vw,150px)/.88 var(--f-d);text-transform:uppercase;margin:0 0 22px}
+.fd-hero h1{font:400 clamp(48px,7vw,100px)/.88 var(--f-d);text-transform:uppercase;margin:0 0 22px}
 .fd-hero h1 .hl{display:block}
 .fd-hero p{max-width:52ch;color:#dcd8cd;font-size:clamp(16px,1.25vw,19px)}
+.fd-hero .fd-sub{font-weight:800;color:#f2efe6;font-size:clamp(18px,1.45vw,22px);max-width:40ch;margin:0 0 14px}
 .fd-cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 .fd-fine{font-size:13px;color:var(--mute);margin-top:14px;max-width:56ch}
 .fd-photo{border-radius:var(--r);overflow:hidden;max-width:420px;justify-self:center;width:100%}
