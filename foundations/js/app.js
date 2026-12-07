@@ -38,7 +38,7 @@
   var strengthIds = ['a', 'b', 'c'];
   function wById(id) { return F.workouts.filter(function (w) { return w.id === id; })[0]; }
   function weekDone(n) { return strengthIds.filter(function (id) { return store.done[n + id]; }).length; }
-  function totalDone() { return [1, 2, 3, 4].reduce(function (a, n) { return a + weekDone(n); }, 0); }
+  function totalDone() { return [1, 2].reduce(function (a, n) { return a + weekDone(n); }, 0); }
 
   /* ---- views ---- */
   function equipBox(w) {
@@ -53,13 +53,13 @@
 
   function home() {
     var frag = document.createDocumentFragment();
-    frag.appendChild(el('p', { class: 'eyebrow', text: 'Free · 4 weeks' }));
+    frag.appendChild(el('p', { class: 'eyebrow', text: 'Free · 2 weeks' }));
     frag.appendChild(el('h1', { class: 'app-h1', text: member.n ? 'Welcome, ' + member.n : 'Functional Foundations' }));
-    frag.appendChild(el('p', { class: 'app-sub', text: 'Week 1 is bodyweight only. Each week adds a little more weight, up to full weighted sessions in Week 4. Do 3 strength days a week, plus the optional easy cardio and mobility day.' }));
+    frag.appendChild(el('p', { class: 'app-sub', text: 'Week 1 is bodyweight only, so you learn the moves. Week 2 adds a light weight and builds on them. Do 3 strength days a week, plus the optional easy cardio and mobility day.' }));
     var done = totalDone();
     frag.appendChild(el('div', { class: 'app-progress' }, [
-      el('b', { text: done + ' of 12 strength workouts complete' }),
-      el('div', { class: 'app-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '12', 'aria-valuenow': String(done), 'aria-label': 'Program progress' }, [el('span', { style: 'width:' + Math.round(done / 12 * 100) + '%' })])
+      el('b', { text: done + ' of 6 strength workouts complete' }),
+      el('div', { class: 'app-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '6', 'aria-valuenow': String(done), 'aria-label': 'Program progress' }, [el('span', { style: 'width:' + Math.round(done / 6 * 100) + '%' })])
     ]));
     var list = el('div', { class: 'app-list' });
     F.weeks.forEach(function (w) {
@@ -100,10 +100,10 @@
     F.workouts.forEach(function (wk, i) {
       var isD = wk.id === 'd';
       var k = isD ? 'Optional day' : 'Day ' + (i + 1);
-      var extra = (wk.selfCheck && (n === 1 || n === 4)) ? ' Includes the 5 minute self-check.' : '';
+      var extra = (wk.selfCheckWeeks && wk.selfCheckWeeks.indexOf(n) !== -1) ? ' Includes the 5 minute self-check.' : '';
       list.appendChild(el('a', { class: 'app-card' + (isD ? ' is-opt' : ''), href: '#/w/' + n + '/' + wk.id }, [
         store.done[n + wk.id] ? el('span', { class: 'done', text: 'Done' }) : null,
-        el('span', { class: 'k', text: k + (wk.minutes ? ' · about ' + wk.minutes + ' minutes' : ' · ' + wk.cardio[n - 1].minutes + ' minutes easy') }),
+        el('span', { class: 'k', text: k + (wk.minutes ? ' · about ' + wk.minutes[n - 1] + ' minutes' : ' · ' + wk.cardio[n - 1].minutes + ' minutes easy') }),
         el('h3', { text: wk.name }),
         el('p', { text: wk.short + '.' + extra })
       ]));
@@ -119,7 +119,7 @@
 
   function selfCheckBlock(n) {
     var blk = el('div', { class: 'blk' }, [el('h2', { text: 'Self-check (5 minutes)' })]);
-    blk.appendChild(el('p', { text: n === 1 ? 'Do this right after your warm-up. Write down your numbers. You will repeat it in Week 4 to see your own progress. There is no right or wrong score.' : 'Repeat the Week 1 check right after your warm-up and compare your numbers with Week 1.' }));
+    blk.appendChild(el('p', { text: n === 1 ? 'Do this right after your warm-up. Write down your numbers. You will repeat it at the end of Week 2 to see your own progress. There is no right or wrong score.' : 'Repeat the Week 1 check right after your warm-up and compare your numbers with Week 1. There is no right or wrong score.' }));
     var ck = store.checks['w' + n] || (store.checks['w' + n] = {});
     F.selfCheck.forEach(function (c) {
       var id = 'sc-' + n + c.key;
@@ -127,9 +127,9 @@
       inp.addEventListener('change', function () { var v = inp.value.trim(); if (v === '') delete ck[c.key]; else ck[c.key] = Number(v); save(); });
       blk.appendChild(el('div', { class: 'sc-row' }, [el('label', { for: id, text: c.label + ' (' + c.unit + ')' }), el('small', { text: c.how }), inp]));
     });
-    if (n === 4) {
+    if (n === 2) {
       var w1 = store.checks.w1 || {};
-      var tbl = el('table', { class: 'sc-cmp' }, [el('thead', null, [el('tr', null, [el('th', { text: 'Check' }), el('th', { text: 'Week 1' }), el('th', { text: 'Week 4' })])])]);
+      var tbl = el('table', { class: 'sc-cmp' }, [el('thead', null, [el('tr', null, [el('th', { text: 'Check' }), el('th', { text: 'Week 1' }), el('th', { text: 'Week 2' })])])]);
       var body = el('tbody');
       F.selfCheck.forEach(function (c) {
         body.appendChild(el('tr', null, [el('td', { text: c.label }), el('td', { text: w1[c.key] != null ? w1[c.key] : 'not logged' }), el('td', { text: ck[c.key] != null ? ck[c.key] : 'not logged' })]));
@@ -186,7 +186,7 @@
     if (!w || !wk) return notFound();
     var frag = document.createDocumentFragment();
     frag.appendChild(el('a', { class: 'app-crumb', href: '#/w/' + n, text: 'Back to Week ' + n }));
-    frag.appendChild(el('p', { class: 'eyebrow', text: 'Week ' + n + ' · ' + w.tag + (wk.minutes ? ' · about ' + wk.minutes + ' minutes' : '') }));
+    frag.appendChild(el('p', { class: 'eyebrow', text: 'Week ' + n + ' · ' + w.tag + (wk.minutes ? ' · about ' + wk.minutes[n - 1] + ' minutes' : '') }));
     frag.appendChild(el('h1', { class: 'app-h1', text: wk.name }));
     frag.appendChild(el('p', { class: 'app-sub', text: wk.intro }));
     frag.appendChild(equipBox(w));
@@ -196,8 +196,16 @@
       frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Mobility flow (about 8 minutes)' }), lines(wk.mobility)]));
     } else {
       frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Warm-up (5 minutes)' }), lines(wk.warmup)]));
-      if (wk.selfCheck && (n === 1 || n === 4)) frag.appendChild(selfCheckBlock(n));
-      wk.exercises.forEach(function (ex, i) { frag.appendChild(exercise(n, i, ex)); });
+      if (wk.selfCheckWeeks && wk.selfCheckWeeks.indexOf(n) !== -1) frag.appendChild(selfCheckBlock(n));
+      frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Main' }), el('p', { text: 'Do the exercises in order. Tap each set as you finish it.' })]));
+      var inFinisher = false;
+      wk.exercises.forEach(function (ex, i) {
+        if (ex.block === 'finisher' && !inFinisher) {
+          inFinisher = true;
+          frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Finisher: ' + wk.finisherName }), el('p', { text: 'A short finish at an easy to steady pace. Keep your form clean.' })]));
+        }
+        frag.appendChild(exercise(n, i, ex));
+      });
       frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Cooldown (5 minutes)' }), lines(wk.cooldown)]));
     }
     var doneBtn = el('button', { class: 'btn btn-xl btn-block', type: 'button', text: store.done[n + id] ? 'Completed. Tap to undo' : 'Mark workout complete' });
@@ -220,7 +228,7 @@
     var parts = h ? h.split('/') : [];
     var view;
     if (!parts.length) view = home();
-    else if (parts[0] === 'w' && /^[1-4]$/.test(parts[1] || '')) view = parts[2] ? workout(+parts[1], parts[2]) : week(+parts[1]);
+    else if (parts[0] === 'w' && /^[1-2]$/.test(parts[1] || '')) view = parts[2] ? workout(+parts[1], parts[2]) : week(+parts[1]);
     else view = notFound();
     root.textContent = '';
     root.appendChild(view);
