@@ -133,6 +133,7 @@
 .sc-cmp{width:100%;border-collapse:collapse;margin-top:10px}
 .sc-cmp th,.sc-cmp td{border-bottom:1px solid rgba(244,241,234,.14);padding:8px 6px;text-align:left}
 .safety{font-size:.9em;color:#cfcabd;border-top:1px solid rgba(244,241,234,.14);padding-top:16px;margin-top:28px}
+.timer[hidden]{display:none !important}
 .timer{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#181816;border-top:1px solid rgba(244,241,234,.2);padding:10px var(--pad);display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
 .timer .t{font:400 30px/1 var(--f-d);min-width:84px;text-align:center}
 .timer button{padding:10px 14px;border-radius:999px;border:2px solid rgba(244,241,234,.4);background:transparent;color:var(--bone);font:800 12px/1 var(--f-b);letter-spacing:.06em;text-transform:uppercase}
