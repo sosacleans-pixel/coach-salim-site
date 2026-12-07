@@ -142,3 +142,6 @@
 .gate{max-width:560px;margin:80px auto;padding:0 var(--pad);text-align:center}
 
 .fd-err:empty{display:none}
+
+.fd-cta .fd-next{margin-top:36px;padding-top:28px;border-top:1px solid rgba(14,14,12,.15)}
+.fd-cta .fd-next .fd-h2{margin-top:0}

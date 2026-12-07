@@ -35,7 +35,7 @@
   try { var s = JSON.parse(localStorage.getItem(cfg.progressKey) || 'null'); if (s) store = { done: s.done || {}, sets: s.sets || {}, checks: s.checks || {} }; } catch (e) {}
   function save() { try { localStorage.setItem(cfg.progressKey, JSON.stringify(store)); } catch (e) {} }
 
-  var strengthIds = ['a', 'b', 'c'];
+  var strengthIds = ['a', 'b', 'c', 'd'];
   function wById(id) { return F.workouts.filter(function (w) { return w.id === id; })[0]; }
   function weekDone(n) { return strengthIds.filter(function (id) { return store.done[n + id]; }).length; }
   function totalDone() { return [1, 2].reduce(function (a, n) { return a + weekDone(n); }, 0); }
@@ -55,22 +55,23 @@
     var frag = document.createDocumentFragment();
     frag.appendChild(el('p', { class: 'eyebrow', text: 'Free · 2 weeks' }));
     frag.appendChild(el('h1', { class: 'app-h1', text: member.n ? 'Welcome, ' + member.n : 'Functional Foundations' }));
-    frag.appendChild(el('p', { class: 'app-sub', text: 'Week 1 is bodyweight only, so you learn the moves. Week 2 adds a light weight and builds on them. Do 3 strength days a week, plus the optional easy cardio and mobility day.' }));
+    frag.appendChild(el('p', { class: 'app-sub', text: 'Week 1 is bodyweight only, so you learn the moves. Week 2 adds a light weight and builds on them. Do 4 workouts a week, plus an optional 5th day.' }));
     var done = totalDone();
     frag.appendChild(el('div', { class: 'app-progress' }, [
-      el('b', { text: done + ' of 6 strength workouts complete' }),
-      el('div', { class: 'app-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '6', 'aria-valuenow': String(done), 'aria-label': 'Program progress' }, [el('span', { style: 'width:' + Math.round(done / 6 * 100) + '%' })])
+      el('b', { text: done + ' of 8 workouts complete' }),
+      el('div', { class: 'app-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '8', 'aria-valuenow': String(done), 'aria-label': 'Program progress' }, [el('span', { style: 'width:' + Math.round(done / 8 * 100) + '%' })])
     ]));
     var list = el('div', { class: 'app-list' });
     F.weeks.forEach(function (w) {
       list.appendChild(el('a', { class: 'app-card', href: '#/w/' + w.n }, [
-        weekDone(w.n) === 3 ? el('span', { class: 'done', text: 'Complete' }) : null,
+        weekDone(w.n) === 4 ? el('span', { class: 'done', text: 'Complete' }) : null,
         el('span', { class: 'k', text: 'Week ' + w.n + ' · ' + w.tag }),
         el('h3', { text: w.title }),
-        el('p', { text: 'Equipment: ' + w.equipment.label + '. ' + weekDone(w.n) + ' of 3 workouts done.' })
+        el('p', { text: 'Equipment: ' + w.equipment.label + '. ' + weekDone(w.n) + ' of 4 workouts done.' })
       ]));
     });
     frag.appendChild(list);
+    if (store.done['2d']) { var cta = nextStep(); if (cta) frag.appendChild(cta); }
     frag.appendChild(el('p', { class: 'app-sub', style: 'margin-top:28px', text: 'Progress is saved on this device. Questions about the program? Email coachsalimheyaime@gmail.com.' }));
     frag.appendChild(safetyNote());
     return frag;
@@ -98,10 +99,10 @@
     ]));
     var list = el('div', { class: 'app-list' });
     F.workouts.forEach(function (wk, i) {
-      var isD = wk.id === 'd';
-      var k = isD ? 'Optional day' : 'Day ' + (i + 1);
-      var extra = (wk.selfCheckWeeks && wk.selfCheckWeeks.indexOf(n) !== -1) ? ' Includes the 5 minute self-check.' : '';
-      list.appendChild(el('a', { class: 'app-card' + (isD ? ' is-opt' : ''), href: '#/w/' + n + '/' + wk.id }, [
+      var isOpt = !!wk.optional;
+      var k = isOpt ? 'Optional 5th day' : 'Day ' + (i + 1);
+      var extra = (wk.selfCheckWeeks && wk.selfCheckWeeks.indexOf(n) !== -1) ? ' Includes the about 8 minute self-check.' : '';
+      list.appendChild(el('a', { class: 'app-card' + (isOpt ? ' is-opt' : ''), href: '#/w/' + n + '/' + wk.id }, [
         store.done[n + wk.id] ? el('span', { class: 'done', text: 'Done' }) : null,
         el('span', { class: 'k', text: k + (wk.minutes ? ' · about ' + wk.minutes[n - 1] + ' minutes' : ' · ' + wk.cardio[n - 1].minutes + ' minutes easy') }),
         el('h3', { text: wk.name }),
@@ -109,6 +110,7 @@
       ]));
     });
     frag.appendChild(list);
+    if (n === 2 && store.done['2d']) { var cta = nextStep(); if (cta) frag.appendChild(cta); }
     frag.appendChild(safetyNote());
     return frag;
   }
@@ -118,8 +120,9 @@
   }
 
   function selfCheckBlock(n) {
-    var blk = el('div', { class: 'blk' }, [el('h2', { text: 'Self-check (5 minutes)' })]);
-    blk.appendChild(el('p', { text: n === 1 ? 'Do this right after your warm-up. Write down your numbers. You will repeat it at the end of Week 2 to see your own progress. There is no right or wrong score.' : 'Repeat the Week 1 check right after your warm-up and compare your numbers with Week 1. There is no right or wrong score.' }));
+    var copy = F.selfCheckCopy;
+    var blk = el('div', { class: 'blk' }, [el('h2', { text: copy.title })]);
+    blk.appendChild(el('p', { text: n === 1 ? copy.intro1 : copy.intro2 }));
     var ck = store.checks['w' + n] || (store.checks['w' + n] = {});
     F.selfCheck.forEach(function (c) {
       var id = 'sc-' + n + c.key;
@@ -129,7 +132,7 @@
     });
     if (n === 2) {
       var w1 = store.checks.w1 || {};
-      var tbl = el('table', { class: 'sc-cmp' }, [el('thead', null, [el('tr', null, [el('th', { text: 'Check' }), el('th', { text: 'Week 1' }), el('th', { text: 'Week 2' })])])]);
+      var tbl = el('table', { class: 'sc-cmp' }, [el('thead', null, [el('tr', null, [el('th', { text: 'Check' }), el('th', { text: copy.compareA }), el('th', { text: copy.compareB })])])]);
       var body = el('tbody');
       F.selfCheck.forEach(function (c) {
         body.appendChild(el('tr', null, [el('td', { text: c.label }), el('td', { text: w1[c.key] != null ? w1[c.key] : 'not logged' }), el('td', { text: ck[c.key] != null ? ck[c.key] : 'not logged' })]));
@@ -140,7 +143,7 @@
     return blk;
   }
 
-  function exercise(n, i, ex) {
+  function exercise(n, id, i, ex) {
     var p = ex.byWeek[n - 1];
     var card = el('section', { class: 'ex', 'aria-label': ex.label });
     card.appendChild(el('span', { class: 'n', text: 'Exercise ' + (i + 1) + ' · ' + ex.label }));
@@ -164,7 +167,7 @@
     var count = ex.circuit ? p.rounds : p.sets;
     var sets = el('div', { class: 'sets', role: 'group', 'aria-label': (ex.circuit ? 'Rounds' : 'Sets') + ' for ' + ex.label });
     for (var s = 1; s <= count; s++) (function (s) {
-      var key = n + ':' + ex.key + ':' + s;
+      var key = n + ':' + id + ':' + ex.key + ':' + s;
       var b = el('button', { type: 'button', 'aria-pressed': store.sets[key] ? 'true' : 'false', text: (ex.circuit ? 'Round ' : 'Set ') + s });
       b.addEventListener('click', function () {
         var on = b.getAttribute('aria-pressed') !== 'true';
@@ -191,7 +194,7 @@
     frag.appendChild(el('p', { class: 'app-sub', text: wk.intro }));
     frag.appendChild(equipBox(w));
 
-    if (wk.id === 'd') {
+    if (wk.optional) {
       frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Easy cardio' }), el('p', { text: wk.cardio[n - 1].text }), el('p', { text: wk.talkTest })]));
       frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Mobility flow (about 8 minutes)' }), lines(wk.mobility)]));
     } else {
@@ -204,7 +207,7 @@
           inFinisher = true;
           frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Finisher: ' + wk.finisherName }), el('p', { text: 'A short finish at an easy to steady pace. Keep your form clean.' })]));
         }
-        frag.appendChild(exercise(n, i, ex));
+        frag.appendChild(exercise(n, id, i, ex));
       });
       frag.appendChild(el('div', { class: 'blk' }, [el('h2', { text: 'Cooldown (5 minutes)' }), lines(wk.cooldown)]));
     }
@@ -215,8 +218,25 @@
       location.hash = '#/w/' + n;
     });
     frag.appendChild(doneBtn);
+    if (n === 2 && id === 'd') { var cta = nextStep(); if (cta) frag.appendChild(cta); }
     frag.appendChild(safetyNote());
     return frag;
+  }
+
+  function trainingUrl() {
+    var u = String((cfg && cfg.monthlyTrainingUrl) || (F.nextStep && F.nextStep.link) || '').trim();
+    if (!u || u === '#' || /\{\{/.test(u) || /MONTHLY_TRAINING_URL/i.test(u)) return '';
+    return u;
+  }
+
+  function nextStep() {
+    var n = F.nextStep, u = trainingUrl();
+    if (!n || !u) return null;
+    return el('div', { class: 'blk' }, [
+      el('h2', { text: n.title }),
+      el('p', { text: n.body }),
+      el('a', { class: 'btn btn-xl', href: u, text: n.linkLabel })
+    ]);
   }
 
   function notFound() {
@@ -232,7 +252,7 @@
     else view = notFound();
     root.textContent = '';
     root.appendChild(view);
-    timerBar.hidden = !(parts[0] === 'w' && parts[2] && parts[2] !== 'd');
+    timerBar.hidden = !(parts[0] === 'w' && parts[2] && parts[2] !== 'e');
     window.scrollTo(0, 0);
     root.focus({ preventScroll: true });
   }
