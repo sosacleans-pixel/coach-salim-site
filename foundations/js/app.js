@@ -224,7 +224,7 @@
   }
 
   function trainingUrl() {
-    var u = String((cfg && cfg.monthlyTrainingUrl) || (F.nextStep && F.nextStep.link) || '').trim();
+    var u = String((cfg && cfg.monthlyTrainingUrl) || '').trim();
     if (!u || u === '#' || /\{\{/.test(u) || /MONTHLY_TRAINING_URL/i.test(u)) return '';
     return u;
   }

@@ -343,10 +343,10 @@ window.FOUNDATIONS = (function () {
   };
 
   var nextStep = {
-    title: 'Keep training with Coach Salim',
-    body: 'If you would like to keep training, you can try Coach Salim\'s month-to-month training program, with no long-term commitment.',
-    linkLabel: 'Book a free intro call',
-    link: 'https://coachsalimheyaime.com/?service=balanced-wellness-monthly#contact'
+    title: '',
+    body: '',
+    linkLabel: '',
+    link: ''
   };
 
   var safety = 'This program is general fitness information for healthy adults 18 and older and is not medical advice. Check with your doctor before starting, especially if you have a medical condition, a recent injury or surgery, are pregnant or postpartum, or have been inactive for a while. Stop right away if you feel chest pain or pressure, unusual shortness of breath, dizziness or faintness, or sharp or joint pain. If symptoms are severe or don\'t settle quickly with rest, call 911. Choose weights and ranges that feel controlled and comfortable.';
