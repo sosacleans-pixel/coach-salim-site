@@ -10,19 +10,23 @@ window.FOUNDATIONS_CONFIG = {
    * Current value: site contact form with Balanced Wellness Monthly pre-selected (not a checkout).
    * Attorney cleared this wording (C3) on 2026-12-07. Do not email this CTA. Confirm FormSubmit delivers before publish. */
   monthlyTrainingUrl: "https://coachsalimheyaime.com/?service=balanced-wellness-monthly#contact",
-  /* App Wellness Consultation ($35, 45 min, online video), optional card. PREVIEW BUILD.
-   * One booking page: Cal.com with Stripe connected (pick a slot and pay $35 in one step).
-   * Placeholder "{{BOOKING_URL}}" keeps the card hidden in production. Use the full https:// URL when it exists. */
-  consultBookingUrl: "{{BOOKING_URL}}",
-  /* Policy line under the button. Attorney-cleared text (web-manager-brief.md lines 25 and 49), with the forfeit rule.
-   * Empty = the same cleared text from consult.js. Set false to hide the line. */
-  consultPolicyText: "Optional. 45-minute online video call. $35 paid when you book. Full refund if you cancel within 3 business days of booking. After that, free changes up to 24 hours before; inside 24 hours or a missed call, the $35 isn't refunded (one courtesy reschedule). Details in the Consultation Terms.",
-  consultPolicyTextEs: "Opcional. Videollamada en l\u00ednea de 45 minutos. Pagas $35 al reservar. Reembolso completo si cancelas dentro de los 3 d\u00edas h\u00e1biles despu\u00e9s de reservar. Despu\u00e9s de eso, cambios sin costo hasta 24 horas antes; dentro de las 24 horas o si no asistes a la llamada, los $35 no se reembolsan (un cambio de horario de cortes\u00eda). Consulta los detalles en los T\u00e9rminos de la Consulta.", /* ES draft, for review */
-  /* "$35 credited toward coaching" line, from the cleared card text (web-manager-brief.md line 46).
-   * Empty = the same cleared text from consult.js. Set false to hide the line. */
-  consultCreditNote: "The $35 is credited toward coaching if you sign up within 30 days.",
-  consultCreditNoteEs: "Los $35 se acreditan a tu coaching si te inscribes dentro de los 30 d\u00edas.", /* ES draft, for review */
+  /* Master switch, off by default. The card shows in production only if this is true AND consultBookingUrl is a real
+     https URL. ?consultpreview=1 shows the card for review even while this is false. */
+  consultEnabled: false,
+  /* One booking page: Cal.com with Stripe connected (pick a slot and pay $35 in one step). */
+  consultBookingUrl: "https://cal.com/coachsalim/app-wellness-consultation",
+
+  /* Small print under the button. Cleared v2 text (card-copy-v2-CLEARED.md).
+     Empty = this same cleared text is used from the script. Set false to hide the line. */
+  consultPolicyText: "Optional. 45-minute online video call. $35 paid when you book. Full refund if you cancel within 3 business days of booking or at least 24 hours before your call. After that, if you cancel less than 24 hours before your call or miss it, the $35 isn't refunded, but you get one courtesy reschedule. Details in the Consultation Terms.",
+  consultPolicyTextEs: "Opcional. Videollamada en l\u00ednea de 45 minutos. Los $35 se pagan al reservar. Reembolso completo si cancelas dentro de los 3 d\u00edas h\u00e1biles despu\u00e9s de reservar o al menos 24 horas antes de tu llamada. Pasado ese plazo, si cancelas con menos de 24 horas de aviso o no te presentas, los $35 no se reembolsan, pero tienes un cambio de horario de cortes\u00eda. Detalles en los T\u00e9rminos de la Consulta (en ingl\u00e9s).",
+
+  /* Optional extra line above the button. Empty = hidden: the cleared v2 credit wording is part of the body. */
+  consultCreditNote: "",
+  consultCreditNoteEs: "",
+
   /* Consultation Terms page (proposed coachsalimheyaime.com/consult-terms/, not live).
-   * Empty or placeholder = "Consultation Terms" in the policy line stays plain text. */
+     Empty or placeholder = "Consultation Terms" in the small print stays plain text. Set the full https:// URL only
+     after that page is live. */
   consultTermsUrl: ""
 };
