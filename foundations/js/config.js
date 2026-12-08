@@ -7,6 +7,7 @@ window.FOUNDATIONS_CONFIG = {
   progressKey: "cs_foundations_progress_v3",
   /* Offer link for the end of the program. Single source for the landing and app CTA.
    * Leave empty to hide the CTA. Never put a {{placeholder}} here.
-   * Empty on purpose: the end-of-program offer is hidden until new wording is cleared. */
-  monthlyTrainingUrl: ""
+   * Current value: site contact form with Balanced Wellness Monthly pre-selected (not a checkout).
+   * Attorney cleared the CTA wording on 2026-12-08. Ship only together with the Balanced Wellness Monthly card/FAQ update, and only with Salim's yes. Do not email this CTA until the P.O. Box address exists. */
+  monthlyTrainingUrl: "https://coachsalimheyaime.com/?service=balanced-wellness-monthly#contact"
 };
