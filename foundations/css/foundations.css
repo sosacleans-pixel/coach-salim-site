@@ -146,3 +146,6 @@
 
 .fd-cta .fd-next{margin-top:36px;padding-top:28px;border-top:1px solid rgba(14,14,12,.15)}
 .fd-cta .fd-next .fd-h2{margin-top:0}
+.fd-run{text-align:center;padding:0 var(--pad) 60px}
+.fd-run p{max-width:56ch;margin:0 auto 22px;color:#d9d5ca}
+.fd-run .fd-h2{margin-bottom:14px}

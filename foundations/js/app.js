@@ -72,6 +72,7 @@
     });
     frag.appendChild(list);
     if (store.done['2d']) { var cta = nextStep(); if (cta) frag.appendChild(cta); }
+    if (store.done['2d']) frag.appendChild(runningStep());
     frag.appendChild(el('p', { class: 'app-sub', style: 'margin-top:28px', text: 'Progress is saved on this device. Questions about the program? Email coachsalimheyaime@gmail.com.' }));
     frag.appendChild(safetyNote());
     return frag;
@@ -111,6 +112,7 @@
     });
     frag.appendChild(list);
     if (n === 2 && store.done['2d']) { var cta = nextStep(); if (cta) frag.appendChild(cta); }
+    if (n === 2 && store.done['2d']) frag.appendChild(runningStep());
     frag.appendChild(safetyNote());
     return frag;
   }
@@ -219,6 +221,7 @@
     });
     frag.appendChild(doneBtn);
     if (n === 2 && id === 'd') { var cta = nextStep(); if (cta) frag.appendChild(cta); }
+    if (n === 2 && id === 'd' && store.done['2d']) frag.appendChild(runningStep());
     frag.appendChild(safetyNote());
     return frag;
   }
@@ -236,6 +239,14 @@
       el('h2', { text: n.title }),
       el('p', { text: n.body }),
       el('a', { class: 'btn btn-xl', href: u, text: n.linkLabel })
+    ]);
+  }
+
+  function runningStep() {
+    return el('div', { class: 'blk' }, [
+      el('h2', { text: 'Want to run next?' }),
+      el('p', { text: 'Coach Salim has separate running plans in A Challenge to Move: Walk to 5K, 5K Faster and 10K. They are optional, and you can look at them whenever you like.' }),
+      el('a', { class: 'btn btn-xl btn-ghost', href: 'https://achallengetomove.com/doing-a-5k/', target: '_blank', rel: 'noopener', text: 'See the running plans' })
     ]);
   }
 
