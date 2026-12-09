@@ -333,3 +333,19 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .hub-link .eyebrow{margin-bottom:12px}
 .hub-link .h3{margin:0 0 12px}
 .hub-link p{max-width:52ch;margin:0 0 22px;color:#d9d5ca}
+
+/* Web batch W4/W5 (preview): buy button, secondary intro-call link and terms box on cards 01 and 03 */
+.card-actions{margin-top:auto;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.card-buy{display:inline-flex;align-items:center;justify-content:center;background:var(--volt);color:var(--ink);border:2px solid var(--volt);border-radius:999px;padding:14px 24px;font:800 14px/1 var(--f-b);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.card-buy:hover{background:var(--bone);border-color:var(--bone)}
+.card-feature .card-buy{background:var(--ink);color:var(--volt);border-color:var(--ink)}
+.card-feature .card-buy:hover{background:#2a2a26;border-color:#2a2a26}
+.card-alt{font-weight:700;font-size:14px;line-height:1.4;text-decoration:underline;text-underline-offset:4px;color:var(--volt)}
+.card-feature .card-alt{color:var(--ink)}
+.card-terms{align-self:stretch;border:1px solid rgba(244,241,234,.25);border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.5}
+.card-terms p{color:#cfcbc0;margin:0 0 10px;font-size:13px}
+.card-terms p:last-child{margin-bottom:0}
+.card-terms .terms-head{font-weight:800;color:var(--bone)}
+.card-feature .card-terms{border-color:rgba(14,14,12,.35)}
+.card-feature .card-terms p{color:#2a2608}
+.card-feature .card-terms .terms-head{color:var(--ink)}
