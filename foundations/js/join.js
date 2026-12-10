@@ -15,9 +15,8 @@
     var email = $('fd-email').value.trim();
     var name = $('fd-name').value.trim();
     var ok = true;
-    setErr('fd-email-err', ''); setErr('fd-consent-err', ''); setErr('fd-safety-err', ''); status.textContent = ''; status.className = 'fd-status';
+    setErr('fd-email-err', ''); setErr('fd-safety-err', ''); status.textContent = ''; status.className = 'fd-status';
     if (!EMAIL.test(email) || email.length > 254) { setErr('fd-email-err', 'Please enter a valid email address.'); ok = false; }
-    if (!$('fd-consent').checked) { setErr('fd-consent-err', 'Please check this box to continue.'); ok = false; }
     if (!$('fd-safety').checked) { setErr('fd-safety-err', 'Please check this box to continue.'); ok = false; }
     if (!ok) return;
     if (form.website && form.website.value) { return; } /* honeypot: pretend success, store nothing */
