@@ -13,7 +13,7 @@ window.FOUNDATIONS = (function () {
     },
     {
       n: 2, title: 'Build with weight', tag: 'Light to moderate weight',
-      equipment: { label: 'One light to moderate dumbbell or kettlebell (optional)', items: ['One light to moderate dumbbell or kettlebell, or a backpack or water jug with a few books or bottles', 'A sturdy chair', 'A stair or low step', 'A mat or towel (optional)'] },
+      equipment: { label: 'A light to moderate weight (optional)', items: ['One light to moderate dumbbell or kettlebell, or a backpack or water jug with a few books or bottles', 'A sturdy chair', 'A stair or low step', 'A mat or towel (optional)'] },
       goal: 'Keep the same patterns, add a weight to the main moves, do an extra set, and re-do your self-check on Day 4, the last workout.',
       effort: 'Moderate, about 6 out of 10. Stop each set with 2 or 3 good reps left in you.',
       tempo: 'Lower for about 3 seconds on the main moves, then rise with control.',

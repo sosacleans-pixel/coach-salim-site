@@ -198,6 +198,7 @@ html.nav-lock,html.nav-lock body{overflow:hidden}
 /* specialties */
 .specs{padding:var(--sec) 0;background:var(--forest)}
 .specs .hl{color:var(--volt)}
+.specs .eyebrow{color:var(--volt-2)}
 .spec-grid{width:calc(100% - 2*var(--pad));max-width:1256px;margin:0 auto;display:grid;gap:1px;background:rgba(244,241,234,.18);border-block:1px solid rgba(244,241,234,.18)}
 @media (min-width:700px){.spec-grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1100px){.spec-grid{grid-template-columns:repeat(4,1fr)}}
@@ -349,3 +350,5 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .card-feature .card-terms{border-color:rgba(14,14,12,.35)}
 .card-feature .card-terms p{color:#2a2608}
 .card-feature .card-terms .terms-head{color:var(--ink)}
+/* sharpen-2026-12: keyboard focus ring on the scrollable reviews strip */
+.rev-track:focus-visible{outline:3px solid var(--volt);outline-offset:-3px}
