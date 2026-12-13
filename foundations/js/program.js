@@ -343,10 +343,10 @@ window.FOUNDATIONS = (function () {
   };
 
   var nextStep = {
-    title: '',
-    body: '',
-    linkLabel: '',
-    link: ''
+    title: 'Keep training with Coach Salim',
+    body: 'If you\'d like to keep training, book a free intro call to talk about Coach Salim\'s monthly coaching. Coaching starts with a 12-week commitment, paid upfront. You\'ll get the full price, refund and cancellation terms before you pay.',
+    linkLabel: 'Book a free intro call',
+    link: 'https://coachsalimheyaime.com/?service=balanced-wellness-monthly#contact'
   };
 
   var safety = 'This program is general fitness information for healthy adults 18 and older and is not medical advice. Check with your doctor before starting, especially if you have a medical condition, a recent injury or surgery, are pregnant or postpartum, or have been inactive for a while. Stop right away if you feel chest pain or pressure, unusual shortness of breath, dizziness or faintness, or sharp or joint pain. If symptoms are severe or don\'t settle quickly with rest, call 911. Choose weights and ranges that feel controlled and comfortable.';

@@ -1,4 +1,4 @@
-/* Reveals the month-to-month CTA only when FOUNDATIONS_CONFIG.monthlyTrainingUrl is a real URL (not empty, not #, not a {{placeholder}}). */
+/* Reveals the end-of-program coaching CTA only when FOUNDATIONS_CONFIG.monthlyTrainingUrl is a real URL (not empty, not #, not a {{placeholder}}). */
 (function () {
   'use strict';
   var cfg = window.FOUNDATIONS_CONFIG || {};
