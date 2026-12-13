@@ -352,3 +352,7 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .card-feature .card-terms .terms-head{color:var(--ink)}
 /* sharpen-2026-12: keyboard focus ring on the scrollable reviews strip */
 .rev-track:focus-visible{outline:3px solid var(--volt);outline-offset:-3px}
+/* Amazon Associate disclosure under each Amazon button */
+.amz-disclosure{margin:10px 0 0;font-size:13px;line-height:1.4;color:#3b3a35}
+.book .amz-disclosure{color:#d6d2c7}
+@media (min-width:900px){.book .amz-disclosure{color:#3b3a35}}
