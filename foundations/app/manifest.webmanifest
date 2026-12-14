@@ -1,0 +1,30 @@
+{
+  "name": "Foundational Strength",
+  "short_name": "Foundational",
+  "description": "Free 2-week Functional Foundations program from Coach Salim Heyaime.",
+  "start_url": "/foundations/app/",
+  "scope": "/foundations/app/",
+  "display": "standalone",
+  "background_color": "#F4F5FA",
+  "theme_color": "#F4F5FA",
+  "icons": [
+    {
+      "src": "/foundations/app/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/foundations/app/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/foundations/app/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
