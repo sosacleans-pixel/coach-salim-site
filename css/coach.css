@@ -356,3 +356,10 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .amz-disclosure{margin:10px 0 0;font-size:13px;line-height:1.4;color:#3b3a35}
 .book .amz-disclosure{color:#d6d2c7}
 @media (min-width:900px){.book .amz-disclosure{color:#3b3a35}}
+
+/* contact form: success shown in place, send status, privacy line */
+.thanks.is-shown{display:block}
+.cf-status{margin:0;text-align:center;font:600 15px/1.4 var(--f-b);color:#8b1a1a}
+.cf-status[hidden]{display:none}
+.cta-privacy{max-width:720px;margin:14px auto 0!important;text-align:center;font-size:14px;line-height:1.5}
+.cta-privacy a{color:inherit;text-decoration:underline}

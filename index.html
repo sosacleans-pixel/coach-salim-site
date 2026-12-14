@@ -405,11 +405,8 @@
       <p class="thanks-t">Thanks! Your message is in.</p>
       <p>Coach Salim will reply by email, usually within a day or two.</p>
     </div>
-    <form class="cform" data-ga-lead="coach_contact" action="https://formsubmit.co/coachsalimheyaime@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New inquiry: General question">
-      <input type="hidden" name="_next" value="https://coachsalimheyaime.com/#thanks">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form class="cform" data-ga-lead="coach_contact" action="https://olncfwohfpgpmygxjpcm.supabase.co/functions/v1/coach-site-contact" method="POST">
+      <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cf-row">
         <div class="cf-field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2"><span class="cf-error" id="cf-name-err" role="alert"></span></div>
         <div class="cf-field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" required pattern="[a-zA-Z0-9.!#$%&amp;'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+"><span class="cf-error" id="cf-email-err" role="alert"></span></div>
@@ -424,7 +421,9 @@
       </div>
       <div class="cf-field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" required placeholder="Tell me about your goals"></textarea><span class="cf-error" id="cf-msg-err" role="alert"></span></div>
       <button class="btn btn-dark btn-xl" type="submit">Send message</button>
+      <p class="cf-status" id="cf-status" role="alert" hidden></p>
     </form>
+    <p class="cta-privacy">I use your details to reply to you. They are stored with our database provider and emailed to me. <a href="privacy/">Privacy policy</a></p>
     <p class="cta-mail">or email <a href="mailto:coachsalimheyaime@gmail.com" target="_blank" rel="noopener">coachsalimheyaime@gmail.com</a></p>
   </div>
 </section>

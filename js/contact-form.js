@@ -1,4 +1,5 @@
-/* Contact form: service prefill, validation, FormSubmit subject/body */
+/* Contact form: service prefill, validation, and sending to the Supabase Edge Function
+   coach-site-contact, which stores the message and emails Coach Salim (same pattern as salimheyaime.com). */
 (function () {
   'use strict';
 
@@ -30,7 +31,6 @@
     link.dataset.serviceSlug = card.dataset.serviceSlug;
   });
 
-  var subjectInput = form.querySelector('input[name="_subject"]');
   var nameInput = $('#cf-name', form);
   var emailInput = $('#cf-email', form);
   var phoneInput = $('#cf-phone', form);
@@ -80,15 +80,6 @@
     return '';
   }
 
-  function inquirySubject(title) {
-    return 'New inquiry: ' + (title || GENERAL_LABEL);
-  }
-
-  function updateSubjectField() {
-    if (!subjectInput) return;
-    subjectInput.value = inquirySubject(currentServiceTitle());
-  }
-
   function showPrefilledService(title) {
     if (!serviceReadonly || !serviceHidden || !serviceSelect) return;
     if (serviceLabel) serviceLabel.setAttribute('for', 'cf-service-readonly');
@@ -101,7 +92,6 @@
     serviceSelect.removeAttribute('required');
     serviceSelect.disabled = true;
     serviceSelect.removeAttribute('name');
-    updateSubjectField();
   }
 
   function showServiceDropdown() {
@@ -116,7 +106,6 @@
     serviceSelect.disabled = false;
     serviceSelect.name = 'service';
     serviceSelect.setAttribute('required', 'required');
-    updateSubjectField();
   }
 
   function applyServiceFromUrl() {
@@ -258,39 +247,90 @@
   if (serviceSelect) {
     serviceSelect.addEventListener('change', function () {
       clearFieldError(serviceSelect);
-      updateSubjectField();
     });
   }
 
   form.setAttribute('novalidate', 'novalidate');
 
-  form.addEventListener('submit', function (e) {
-    if (form.querySelector('.hp') && form.querySelector('.hp').value) {
-      e.preventDefault();
-      return;
+  var t0 = Date.now();
+  var statusEl = document.getElementById('cf-status');
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var honey = form.querySelector('.hp');
+  var thanks = document.getElementById('thanks');
+  var sending = false;
+
+  function showStatus(msg) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.hidden = !msg;
+  }
+
+  function restoreService() {
+    if (serviceSelect && !serviceSelect.hidden) {
+      serviceSelect.disabled = false;
+      serviceSelect.name = 'service';
+      serviceHidden.removeAttribute('name');
+      serviceHidden.disabled = true;
+    } else if (serviceReadonly && !serviceReadonly.hidden && serviceHidden) {
+      serviceHidden.name = 'service';
+      serviceHidden.disabled = false;
+      serviceHidden.value = serviceReadonly.value.trim();
     }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    showStatus('');
     prepareServiceForSubmit();
-    updateSubjectField();
     if (!validateForm()) {
-      e.preventDefault();
-      if (serviceSelect && !serviceSelect.hidden) {
-        serviceSelect.disabled = false;
-        serviceSelect.name = 'service';
-        serviceHidden.removeAttribute('name');
-        serviceHidden.disabled = true;
-      } else if (serviceReadonly && !serviceReadonly.hidden && serviceHidden) {
-        serviceHidden.name = 'service';
-        serviceHidden.disabled = false;
-        serviceHidden.value = serviceReadonly.value.trim();
-      }
+      restoreService();
       var firstInvalid = form.querySelector('.cf-field.is-invalid input, .cf-field.is-invalid select, .cf-field.is-invalid textarea');
       if (firstInvalid) firstInvalid.focus();
       return;
     }
     phoneInput.value = formatPhoneForSubmit(phoneInput.value);
-    updateSubjectField();
+
+    var payload = {
+      name: (nameInput.value || '').trim(),
+      email: (emailInput.value || '').trim(),
+      phone: (phoneInput.value || '').trim(),
+      service: (serviceHidden && serviceHidden.name === 'service') ? (serviceHidden.value || '').trim() : currentServiceTitle(),
+      message: (msgInput.value || '').trim(),
+      company: honey ? honey.value : '',
+      elapsed_ms: Date.now() - t0
+    };
+
+    sending = true;
+    if (submitBtn) submitBtn.disabled = true;
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok === true, j: j }; });
+    }).then(function (res) {
+      if (res.ok) {
+        form.reset();
+        restoreService();
+        applyServiceFromUrl();
+        if (thanks) {
+          thanks.classList.add('is-shown');
+          thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        try {
+          if (typeof window.gaEvent === 'function') window.gaEvent('generate_lead', { form_name: form.getAttribute('data-ga-lead') || 'coach_contact' });
+        } catch (err) {}
+      } else {
+        showStatus('Your message was not sent. Please try again, or email coachsalimheyaime@gmail.com.');
+      }
+    }).catch(function () {
+      showStatus('Your message was not sent. Please check your connection and try again, or email coachsalimheyaime@gmail.com.');
+    }).then(function () {
+      sending = false;
+      if (submitBtn) submitBtn.disabled = false;
+    });
   });
 
   applyServiceFromUrl();
-  updateSubjectField();
 })();
