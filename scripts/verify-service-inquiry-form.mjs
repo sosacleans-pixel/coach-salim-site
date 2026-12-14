@@ -160,7 +160,7 @@ async function main() {
 
   if (valDesktop.intercepted) {
     const text = [
-      'POST https://formsubmit.co/coachsalimheyaime@gmail.com',
+      'POST https://olncfwohfpgpmygxjpcm.supabase.co/functions/v1/coach-site-contact',
       '(Captured via FormData on submit; network request not sent.)',
       '',
       JSON.stringify(valDesktop.intercepted, null, 2),

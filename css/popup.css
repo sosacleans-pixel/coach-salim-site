@@ -44,6 +44,8 @@
 .pop-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .pop-fail{margin:0;padding:12px 14px;border-radius:12px;background:rgba(255,107,91,.12);border:1px solid rgba(255,107,91,.5);color:#ffd2cb;font-size:14px;font-weight:600}
 .pop-fail[hidden]{display:none}
+.pop-privacy{margin:0;text-align:center;font-size:13px;line-height:1.5;color:#d9d5ca}
+.pop-privacy a{color:inherit;text-decoration:underline}
 
 /* page scroll is locked only while the form / thank-you is open */
 html.pop-lock,html.pop-lock body{overflow:hidden}

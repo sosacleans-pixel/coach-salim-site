@@ -1,5 +1,5 @@
 // Supabase Edge Function: coach-site-contact
-// Receives the coachsalimheyaime.com contact form (free intro call request), stores it in
+// Receives the coachsalimheyaime.com contact form (free intro call request) and the lead pop-up (form: "popup"), stores it in
 // public.coach_site_contacts (insert-only RLS, anon key) and emails a notification via Resend
 // from no-reply@coachsalimheyaime.com to the coach inbox.
 // Same pattern as personal-site-contact (salimheyaime.com).
@@ -54,12 +54,14 @@ Deno.serve(async (req) => {
 
   const name = s("name", 120), email = s("email", 200), phone = s("phone", 40),
     service = s("service", 120), message = s("message", 5000);
+  // form: "popup" for the "Can I help you find something?" pop-up, otherwise the main contact form.
+  const isPopup = s("form", 20) === "popup";
   if (name.length < 2 || !message) return reply(400, { ok: false, error: "Please add your name and a message." });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return reply(400, { ok: false, error: "Please enter a valid email address." });
   const ua = (req.headers.get("user-agent") ?? "").slice(0, 400);
   let host = "";
   try { host = origin ? new URL(origin).hostname : ""; } catch { host = ""; }
-  const source = ("coachsalimheyaime.com" + (host && host !== "coachsalimheyaime.com" ? " (" + host + ")" : "")).slice(0, 100);
+  const source = ((isPopup ? "coachsalimheyaime.com popup" : "coachsalimheyaime.com") + (host && host !== "coachsalimheyaime.com" ? " (" + host + ")" : "")).slice(0, 100);
 
   const ins = await fetch(`${env("SUPABASE_URL")}/rest/v1/coach_site_contacts`, {
     method: "POST",
@@ -76,11 +78,12 @@ Deno.serve(async (req) => {
     return reply(500, { ok: false, error: "Something went wrong. Please try again later." });
   }
 
-  const subject = `Intro call request: ${name}`.replace(/[\r\n]+/g, " ").slice(0, 150);
-  const html = `<h2 style="font-family:Georgia,serif">New intro call request from coachsalimheyaime.com</h2>
+  const subject = `${isPopup ? "Website question" : "Intro call request"}: ${name}`.replace(/[\r\n]+/g, " ").slice(0, 150);
+  const heading = isPopup ? "New question from the coachsalimheyaime.com pop-up" : "New intro call request from coachsalimheyaime.com";
+  const html = `<h2 style="font-family:Georgia,serif">${heading}</h2>
 <p><strong>Name:</strong> ${esc(name)}<br><strong>Email:</strong> ${esc(email)}${phone ? `<br><strong>Phone:</strong> ${esc(phone)}` : ""}${service ? `<br><strong>Service:</strong> ${esc(service)}` : ""}</p>
 <p style="white-space:pre-wrap">${esc(message)}</p>`;
-  const text = `New intro call request from coachsalimheyaime.com\n\nName: ${name}\nEmail: ${email}${phone ? `\nPhone: ${phone}` : ""}${service ? `\nService: ${service}` : ""}\n\n${message}`;
+  const text = `${heading}\n\nName: ${name}\nEmail: ${email}${phone ? `\nPhone: ${phone}` : ""}${service ? `\nService: ${service}` : ""}\n\n${message}`;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },

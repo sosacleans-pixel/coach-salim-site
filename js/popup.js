@@ -4,11 +4,12 @@
    - After a successful submit it never shows again on this browser (localStorage).
    - Never on /privacy/ or the 404 page; postponed while the visitor is typing in a form field.
    - Debug: ?popupdebug=1 shortens the timers to a few seconds (only for that URL; normal visitors are unaffected).
-   - Sends via FormSubmit AJAX; GA4 generate_lead on success only, no personal data. */
+   - Sends to the Supabase Edge Function coach-site-contact (stores the message and emails Coach Salim);
+     GA4 generate_lead on success only, no personal data. */
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://formsubmit.co/ajax/coachsalimheyaime@gmail.com';
+  var ENDPOINT = 'https://olncfwohfpgpmygxjpcm.supabase.co/functions/v1/coach-site-contact';
   var KEY_DONE = 'csh_popup_done';     // localStorage: '1' after a successful submit
   var KEY_SHOWS = 'csh_popup_shows';   // sessionStorage: shows this visit
   var KEY_NEXT = 'csh_popup_next';     // sessionStorage: earliest time (ms) of the next re-show
@@ -60,12 +61,13 @@
       '<form class="pop-view pop-form" novalidate hidden>' +
         '<h2 class="pop-title" id="pop-form-title">What can I help with?</h2>' +
         '<p class="pop-sub">Leave your details and Coach Salim will reply by email.</p>' +
-        '<input type="text" name="_honey" class="pop-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<input type="text" name="company" class="pop-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<div class="pop-field"><label for="pop-name">Name</label><input id="pop-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="pop-name-err"><span class="pop-err" id="pop-name-err"></span></div>' +
         '<div class="pop-field"><label for="pop-email">Email</label><input id="pop-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="pop-email-err"><span class="pop-err" id="pop-email-err"></span></div>' +
         '<div class="pop-field"><label for="pop-msg">What would you like to know?</label><textarea id="pop-msg" name="message" rows="4" required aria-describedby="pop-msg-err"></textarea><span class="pop-err" id="pop-msg-err"></span></div>' +
         '<p class="pop-fail" role="alert" hidden></p>' +
         '<button type="submit" class="btn pop-submit">Submit</button>' +
+        '<p class="pop-privacy">I use your details to reply to you. They are stored with our database provider and emailed to me. <a href="/privacy/">Privacy policy</a></p>' +
       '</form>' +
       '<div class="pop-view pop-thanks" hidden>' +
         '<h2 class="pop-title" id="pop-thanks-title" tabindex="-1">Thanks! Your message is in.</h2>' +
@@ -287,12 +289,9 @@
       name: nameIn.value.trim(),
       email: emailIn.value.trim(),
       message: msgIn.value.trim(),
-      source: 'popup',
-      page: location.origin + location.pathname,
-      _subject: 'Pop-up inquiry',
-      _template: 'table',
-      _captcha: 'false',
-      _honey: ''
+      form: 'popup',
+      company: honey.value || '',
+      elapsed_ms: Date.now() - formOpenedAt
     };
     if (typeof window.fetch !== 'function') { onFail(); return; }
     window.fetch(ENDPOINT, {
@@ -301,7 +300,7 @@
       body: JSON.stringify(payload)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.ok && String(j.success) !== 'false') onSuccess(); else onFail();
+        if (r.ok && j.ok === true) onSuccess(); else onFail();
       });
     }).catch(onFail);
   });
