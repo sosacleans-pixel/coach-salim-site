@@ -6,7 +6,7 @@ import { ymd, isoOrNull, pickLang } from "./util.js";
 
 const PROGRESS_KEY = "cs_foundations_progress_v3";
 export default {
-  app: "foundations", name: "Functional Foundations", config: APPS.foundations,
+  app: "foundations", name: "Foundational Strength", config: APPS.foundations,
   localOnly: true, liveFlag: true, // ON: Salim said yes at 6:14 AM MT, Dec 10 2026 (Attorney cleared the wording). Device only: no server, no push, no email. ?fe=1 is still the preview.
   sessionKey: null, privacyUrl: "https://coachsalimheyaime.com/privacy/",
   showCard: true, shortSessionOk: true, emailAllowed: false, uploadNeedsOptIn: true,

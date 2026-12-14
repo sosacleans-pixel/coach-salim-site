@@ -22,7 +22,7 @@
   try { member = JSON.parse(localStorage.getItem(cfg.memberKey) || 'null'); } catch (e) {}
   if (!member) {
     root.appendChild(el('div', { class: 'gate' }, [
-      el('p', { class: 'eyebrow', text: 'Functional Foundations' }),
+      el('p', { class: 'eyebrow', text: 'Foundational Strength' }),
       el('h1', { class: 'app-h1', text: 'Enter your email to start' }),
       el('p', { class: 'app-sub', text: 'The program is free. Add your email once, and it opens on this device.' }),
       el('a', { class: 'btn btn-xl', href: '/foundations/join/', text: 'Start free' })
@@ -54,7 +54,7 @@
   function home() {
     var frag = document.createDocumentFragment();
     frag.appendChild(el('p', { class: 'eyebrow', text: 'Free · 2 weeks' }));
-    frag.appendChild(el('h1', { class: 'app-h1', text: member.n ? 'Welcome, ' + member.n : 'Functional Foundations' }));
+    frag.appendChild(el('h1', { class: 'app-h1', text: member.n ? 'Welcome, ' + member.n : 'Foundational Strength' }));
     frag.appendChild(el('p', { class: 'app-sub', text: 'Week 1 is bodyweight only, so you learn the moves. Week 2 adds a light weight and builds on them. Do 4 workouts a week, plus an optional 5th day.' }));
     var done = totalDone();
     frag.appendChild(el('div', { class: 'app-progress' }, [
