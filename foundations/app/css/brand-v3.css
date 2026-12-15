@@ -1,0 +1,64 @@
+/* Functional Foundations app, brand v3 "Build Up" (navy and orange). Loaded only by foundations/app/index.html, after foundations.css,
+   so it changes colors and fonts of the app page only. The landing and join pages are not touched.
+   Fonts: Manrope is already served from this site (SIL Open Font License 1.1). Display type moves from Anton to Manrope 800. */
+:root {
+  --v3-bg: #F4F5FA; --v3-surface: #FFFFFF; --v3-ink: #10162B; --v3-muted: #4A5068;
+  --v3-accent: #C2540A; --v3-deep: #8A3A05; --v3-orange: #FF8A1F; --v3-line: #D9DCE8; --v3-soft: #ECEEF6;
+  --f-d: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html, body { background: var(--v3-bg); color: var(--v3-ink); }
+h1, h2, h3, .app-h1, .timer .t { font-weight: 800; letter-spacing: -0.01em; }
+
+.app-top { background: rgba(244, 245, 250, 0.96); border-bottom: 1px solid var(--v3-line); }
+.app-top a.app-link { color: var(--v3-ink); display: inline-flex; align-items: center; gap: 8px; }
+.app-top a.app-link::before { content: ""; display: inline-block; width: 32px; height: 32px; background: url("/foundations/app/icons/icon.svg") center / contain no-repeat; }
+.app-top a.app-link:hover { color: var(--v3-accent); }
+
+.eyebrow, .app-crumb, .app-card .k, .ex .n { color: var(--v3-accent); }
+.app-sub, .safety, .app-card p, .sc-row small, .timer .lab { color: var(--v3-muted); }
+.app-progress, .app-card, .blk, .ex { background: var(--v3-surface); border-color: var(--v3-line); color: var(--v3-ink); }
+.app-card:hover, .app-card:focus-visible { border-color: var(--v3-accent); }
+.app-bar { background: var(--v3-soft); }
+.app-bar span { background: var(--v3-orange); }
+.app-card .done { background: var(--v3-deep); color: #FFFFFF; }
+.equip { background: #FFF3E6; border-color: #F3C79A; color: var(--v3-ink); }
+.equip b, .blk h2 { color: var(--v3-deep); }
+.weeknav a { border-color: #B9BFD3; color: var(--v3-ink); }
+.weeknav a[aria-current=page] { background: var(--v3-accent); color: #FFFFFF; border-color: var(--v3-accent); }
+.blk ul.plain li { border-bottom-color: var(--v3-line); }
+.blk ul.plain li span:last-child { color: var(--v3-muted); }
+.ex .rx span { background: var(--v3-soft); color: var(--v3-ink); }
+.ex .rx span.load { background: #FFE3C2; color: var(--v3-ink); }
+.ex .alt { color: #2C3350; }
+.sets button { border-color: #B9BFD3; color: var(--v3-ink); }
+.sets button[aria-pressed=true] { background: var(--v3-accent); border-color: var(--v3-accent); color: #FFFFFF; }
+.ex details { border-top-color: var(--v3-line); }
+.sc-row input { color: var(--v3-ink); background: #FFFFFF; border-color: #B9BFD3; }
+.sc-cmp th, .sc-cmp td { border-bottom-color: var(--v3-line); }
+.safety { border-top-color: var(--v3-line); }
+.timer { background: #FFFFFF; border-top: 1px solid var(--v3-line); color: var(--v3-ink); box-shadow: 0 -4px 16px rgba(16, 22, 43, 0.08); }
+.timer button { border-color: #B9BFD3; color: var(--v3-ink); }
+.timer button:hover { border-color: var(--v3-accent); color: var(--v3-accent); }
+
+.btn { --bg: var(--v3-accent); --fg: #FFFFFF; }
+.btn:hover { --bg: var(--v3-deep); }
+.btn-ghost { background: transparent; color: var(--v3-ink); border-color: #B9BFD3; }
+.btn-ghost:hover { border-color: var(--v3-accent); color: var(--v3-accent); background: transparent; }
+a { text-decoration-color: var(--v3-accent); }
+
+/* Shared streak and reminder cards (fe kit): colors and fonts only, injected styles overridden with !important. */
+.fe-card, .fe-set, .fe-ask, .fe-cel { background: #10162B !important; color: #FFFFFF !important; border-color: #FF8A1F !important; font-family: "Manrope", system-ui, sans-serif !important; }
+.fe-card, .fe-set { border-top-color: #FF8A1F !important; }
+.fe-box, .fe-sec { background: #1B2340 !important; }
+.fe-num, .fe-set h2, .fe-rt summary, .fe-rt h4, .fe-ms span.hit, .fe-msg { color: #FF8A1F !important; }
+.fe-num, .fe-set h2 { font-family: "Manrope", system-ui, sans-serif !important; font-weight: 800 !important; }
+.fe-bar { background: #2A3358 !important; }
+.fe-bar i { background: #FF8A1F !important; }
+.fe-btn { background: #C2540A !important; color: #FFFFFF !important; font-family: "Manrope", system-ui, sans-serif !important; }
+.fe-btn.alt { background: transparent !important; color: #FFB870 !important; border-color: #FFB870 !important; }
+.fe-pill { background: #1B2340 !important; color: #FFB870 !important; border-color: #FFB870 !important; }
+.fe-note { background: #1B2340 !important; border-color: #FF8A1F !important; }
+.fe-chk input { accent-color: #FF8A1F !important; }
+.fe-foot { color: #C9CEE0 !important; }
+#fe-open { background: #10162B !important; color: #FFB870 !important; border-color: #FF8A1F !important; font-family: "Manrope", system-ui, sans-serif !important; }
+.fe-ask a, .fe-card a, .fe-set a { color: #FFB870 !important; }
