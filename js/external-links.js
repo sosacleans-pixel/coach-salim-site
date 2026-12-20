@@ -1,29 +1,47 @@
 /* Links that should open in a new tab (fallback for links added by JavaScript or missed in the HTML).
    - Any http(s) link whose hostname differs from this page's
+   - Same-site links that lead to a different page (for example /about/, or /#programs from /about/)
    - mailto: links (so the inbox or mail app opens without leaving the site)
-   Each gets target="_blank" rel="noopener", so the original page stays open.
-   Links that already have a target are left alone. Same-host, relative and #anchor
-   links, plus tel:, sms: and javascript: links, are never touched.
+   Each gets target="_blank" rel="noopener noreferrer", so the original page stays open.
+   Same-page links stay in the same tab: #anchor jumps, ?service=...#contact card links,
+   skip-to-content links, hash routes such as #/, and links back to the current page.
+   tel:, sms: and javascript: links are never touched.
    Doesn't cancel clicks, so the GA4 click events (beacon transport) fire exactly as before. */
 (function () {
   'use strict';
-  function addNoopener(a) {
+  function addRel(a) {
     var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
-    if (rel.indexOf('noopener') === -1) { rel.push('noopener'); a.setAttribute('rel', rel.join(' ')); }
+    if (rel.indexOf('noopener') === -1) rel.push('noopener');
+    if (rel.indexOf('noreferrer') === -1) rel.push('noreferrer');
+    a.setAttribute('rel', rel.join(' '));
+  }
+  function normPath(p) {
+    p = p || '/';
+    p = p.replace(/\/index\.html?$/i, '/');
+    if (p.charAt(p.length - 1) !== '/' && !/\.[a-z0-9]+$/i.test(p.split('/').pop())) p += '/';
+    return p;
   }
   function shouldOpenNewTab(href) {
     if (/^mailto:/i.test(href)) return true;
+    if (/^(#|\?)/.test(href)) return false;
     var u;
     try { u = new URL(href, location.href); } catch (e) { return false; }
     if (!/^https?:$/.test(u.protocol)) return false;
-    return u.hostname !== location.hostname;
+    if (u.hostname !== location.hostname) return true;
+    return normPath(u.pathname) !== normPath(location.pathname);
   }
   function fix(a) {
-    if (!a || !a.getAttribute || a.hasAttribute('target')) return;
-    var href = a.getAttribute('href') || '';
+    if (!a || !a.getAttribute) return;
+    var href = a.getAttribute('href');
+    if (href === null) return;
+    if (a.hasAttribute('target')) {
+      // Leave an explicit target alone, but complete rel on links that already open a new tab.
+      if ((a.getAttribute('target') || '').toLowerCase() === '_blank' && shouldOpenNewTab(href)) addRel(a);
+      return;
+    }
     if (!shouldOpenNewTab(href)) return;
     a.setAttribute('target', '_blank');
-    addNoopener(a);
+    addRel(a);
   }
   function scan(root) {
     if (root.nodeName === 'A') fix(root);

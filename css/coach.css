@@ -443,3 +443,13 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
   .programs .ticks{margin-bottom:16px;gap:7px}
   .programs .card-terms{padding:12px 14px}
 }
+
+/* Logo pass (preview): desktop home logo back to its larger size; the home header grows to fit it. */
+@media (min-width:1101px){
+  body.home .nav{padding-top:14px;padding-bottom:14px}
+  body.home .nav.scrolled{padding-top:8px;padding-bottom:8px}
+  body.home .brand img{width:clamp(195px,17.9vw,260px)}
+  html:has(body.home){scroll-padding-top:128px}
+  body.home #contact,body.home #programs,body.home #how,body.home #about,body.home #faq,body.home #thanks,body.home #book,body.home #challenge-hub,body.home #stats,body.home #specialties,body.home #reviews,body.home .anchor-alias{scroll-margin-top:128px}
+}
+@media (min-width:1101px) and (max-width:1149px){body.home .brand img{width:clamp(166px,calc(166px + (100vw - 1101px) * 0.65),197px)}}
