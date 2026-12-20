@@ -370,3 +370,5 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .cf-status[hidden]{display:none}
 .cta-privacy{max-width:720px;margin:14px auto 0!important;text-align:center;font-size:14px;line-height:1.5}
 .cta-privacy a{color:inherit;text-decoration:underline}
+/* Preview: short pre-checkout disclosure on cards 01-03; full terms moved to /coaching-terms/ */
+.card-terms-short .terms-more{display:inline;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
