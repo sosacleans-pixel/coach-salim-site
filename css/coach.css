@@ -388,3 +388,15 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .about-end p{max-width:52ch;margin:24px auto 32px;color:#d6d2c7}
 .about-end-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 #nav-links a[aria-current=page]::after{transform:scaleX(1)}
+
+/* Preview Dec 20 2026: align program cards 01-04. Card 04 gets the same box + pill layout; cards 02 and 04 reserve the secondary-link row on side-by-side layouts so boxes and buttons line up. */
+.card-buy{min-height:60px;text-align:center}
+@supports (grid-template-rows:subgrid){
+  .card-actions{align-self:stretch;margin-top:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;justify-items:start}
+  .card-actions .card-terms{align-self:stretch}
+}
+.card-photo .card-terms{border-color:rgba(244,241,234,.35)}
+.card-photo .card-terms p{color:#dfe9dc}
+.card-photo .card-terms .terms-head{color:var(--bone)}
+.card-alt-spacer{display:none;font-weight:700;font-size:14px;line-height:1.4;visibility:hidden}
+@media (min-width:760px){.card-alt-spacer{display:block}}
