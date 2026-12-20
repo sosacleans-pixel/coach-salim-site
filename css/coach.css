@@ -114,8 +114,11 @@ html.nav-lock,html.nav-lock body{overflow:hidden}
 /* programs */
 .programs{padding:var(--sec) 0}
 .cards{display:grid;gap:18px;padding:0 var(--pad);max-width:1400px;margin:0 auto;align-items:stretch}
-@media (min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1200px){.cards{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Equal card widths: let columns shrink below long unbreakable content (URLs, long words). */
+.card{min-width:0}
+.card-terms a{overflow-wrap:anywhere}
 .card{position:relative;display:flex;flex-direction:column;height:100%;background:var(--ink-2);border:1px solid #2a2a26;border-radius:var(--r);padding:30px 26px 26px;transition:border-color .4s;transform:none}
 /* Subgrid lines up number, kind, title, body, ticks and button across a row. Six children: .card-num, .card-kind, h3, p, .ticks, .card-link */
 @supports (grid-template-rows:subgrid){
