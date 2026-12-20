@@ -3,6 +3,8 @@
    - "Just looking", X or Esc closes it and re-shows it 3 min later; at most 3 shows per visit (sessionStorage).
    - After a successful submit it never shows again on this browser (localStorage).
    - Never on /privacy/ or the 404 page; postponed while the visitor is typing in a form field.
+   - Never over the #contact form: held while the URL is #contact or has ?service=, after a contact
+     link click, while #contact is in view, or while focus is inside #contact; closes if it was open.
    - Debug: ?popupdebug=1 shortens the timers to a few seconds (only for that URL; normal visitors are unaffected).
    - Sends to the Supabase Edge Function coach-site-contact (stores the message and emails Coach Salim);
      GA4 generate_lead on success only, no personal data. */
@@ -93,6 +95,67 @@
   function clearShowTimer() { if (showTimer) { clearTimeout(showTimer); showTimer = null; } }
   function schedule(ms) { clearShowTimer(); showTimer = setTimeout(tryShow, Math.max(0, ms)); }
 
+  /* ---------- stay out of the way of the contact form ----------
+     Never open (and close if already open) while the visitor is heading to, looking at, or
+     filling in the #contact form:
+     - the URL hash is #contact, or the URL has a ?service= parameter (card intro-call links);
+     - a #contact or ?service= link was clicked and the smooth scroll to the form is still running
+       or the form is still in view;
+     - the #contact section is visible in the viewport, or focus is inside it. */
+  var contactIntent = false;   // a contact link was clicked; held until the visitor leaves the form
+  var contactSeen = false;     // #contact came into view after that click
+
+  function contactEl() { return document.getElementById('contact'); }
+
+  function urlPointsToContact() {
+    if ((location.hash || '').toLowerCase() === '#contact') return true;
+    try { if (new URLSearchParams(location.search).has('service')) return true; } catch (e) {}
+    return false;
+  }
+
+  function contactInView() {
+    var el = contactEl();
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    return r.bottom > 0 && r.top < vh;
+  }
+
+  function focusInContact() {
+    var el = contactEl(), a = document.activeElement;
+    return !!(el && a && a !== document.body && el.contains(a));
+  }
+
+  function contactHold() {
+    if (contactInView()) { if (contactIntent) contactSeen = true; return true; }
+    if (contactIntent && contactSeen) contactIntent = false; // visitor scrolled away from the form
+    return contactIntent || urlPointsToContact() || focusInContact();
+  }
+
+  function isContactLink(a) {
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#') return href.toLowerCase() === '#contact';
+    try {
+      var u = new URL(href, location.href);
+      if (u.origin !== location.origin) return false;
+      return u.hash.toLowerCase() === '#contact' || u.searchParams.has('service');
+    } catch (e) { return false; }
+  }
+
+  function noteContactIntent() {
+    contactIntent = true;
+    contactSeen = contactInView();
+    if (isOpen && !done) close('contact');
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a && isContactLink(a)) noteContactIntent();
+  }, true);
+  window.addEventListener('hashchange', function () {
+    if ((location.hash || '').toLowerCase() === '#contact') noteContactIntent();
+  });
+
   function busy() {
     var a = document.activeElement;
     if (a && a !== document.body && !root.contains(a)) {
@@ -108,9 +171,15 @@
   function tryShow() {
     showTimer = null;
     if (isOpen || done || lsGet(KEY_DONE) === '1' || shows() >= MAX_SHOWS) return;
-    if (busy()) { schedule(RETRY_DELAY); return; }
+    if (busy() || contactHold()) { schedule(RETRY_DELAY); return; }
     open();
   }
+
+  function guardOpenPopup() {
+    if (isOpen && !done && (contactInView() || focusInContact())) close('contact');
+  }
+  window.addEventListener('scroll', guardOpenPopup, { passive: true });
+  document.addEventListener('focusin', guardOpenPopup);
 
   function onScroll() {
     if (firstTriggered) return;
