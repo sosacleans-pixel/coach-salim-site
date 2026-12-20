@@ -400,3 +400,23 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .card-photo .card-terms .terms-head{color:var(--bone)}
 .card-alt-spacer{display:none;font-weight:700;font-size:14px;line-height:1.4;visibility:hidden}
 @media (min-width:760px){.card-alt-spacer{display:block}}
+
+/* Layout and spacing pass, phase 1 (preview): slimmer desktop header and tighter /about/ desktop gaps */
+@media (min-width:1101px){
+  .nav{padding-top:10px;padding-bottom:10px}
+  .nav.scrolled{padding-top:8px;padding-bottom:8px}
+  /* Home logo sized to fit the slimmer header; the 30% larger logo no longer fits a ~100px header. */
+  body.home .brand img{width:clamp(170px,13.2vw,190px)}
+  html{scroll-padding-top:108px}
+  #contact,#programs,#how,#about,#faq,#thanks,#book,#challenge-hub,#stats,#specialties,#reviews,#how-it-works,.anchor-alias{scroll-margin-top:108px}
+}
+@media (min-width:1101px) and (max-width:1149px){body.home .brand img{width:clamp(160px,calc(160px + (100vw - 1101px) * 0.5),184px)}}
+@media (min-width:900px){
+  .about-page .about{padding-bottom:40px}
+  .about-page .about-art{top:112px}
+  .about-page .how-pin{align-items:start;align-content:start;padding-top:56px}
+  /* Reduced motion or no GSAP: the four steps are stacked, so trim the padding under step 04 and above the FAQ. */
+  html.reduced .about-page .how-pin,html.no-gsap .about-page .how-pin{padding-bottom:48px}
+  html.reduced .about-page .faq,html.no-gsap .about-page .faq{padding-top:48px}
+  .js-motion .about-page .faq{margin-top:calc(448px - 100vh);padding-top:48px}
+}

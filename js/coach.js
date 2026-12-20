@@ -115,7 +115,10 @@
 
   /* how it works: pinned step sequence (desktop) */
   var mm = gsap.matchMedia();
-  mm.add('(min-width: 900px)', function () {
+  // Only build the pinned step sequence on pages that have How it works (/about/).
+  // On other pages the missing trigger made this snap ScrollTrigger span the top of the page,
+  // which pulled #programs anchor jumps back to the top once Programs moved under the hero.
+  if ($('.how') && $('.how-pin')) mm.add('(min-width: 900px)', function () {
     var steps = $$('.how-step');
     gsap.set(steps.slice(1), { autoAlpha: 0, y: 80 });
     var tl = gsap.timeline({ scrollTrigger: { trigger: '.how', start: 'top top', end: '+=240%', scrub: 1, pin: '.how-pin', anticipatePin: 1,
