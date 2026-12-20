@@ -372,3 +372,19 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .cta-privacy a{color:inherit;text-decoration:underline}
 /* Preview: short pre-checkout disclosure on cards 01-03; full terms moved to /coaching-terms/ */
 .card-terms-short .terms-more{display:inline;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
+
+/* About & FAQ page (/about/), Dec 20 2026 */
+#how-it-works{scroll-margin-top:128px}
+.anchor-alias{display:block;height:0;scroll-margin-top:128px}
+.about-hero{max-width:1400px;margin:0 auto;padding:clamp(150px,16vw,210px) var(--pad) clamp(24px,3vw,40px)}
+.about-hero h1{max-width:16ch}
+.about-hero .hl{color:var(--volt)}
+.about-jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.about-jump a{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1.5px solid rgba(244,241,234,.4);border-radius:999px;text-decoration:none;font:800 13px/1 var(--f-b);letter-spacing:.1em;text-transform:uppercase}
+.about-jump a:hover{border-color:var(--volt);color:var(--volt)}
+.about-page .about{padding-top:clamp(40px,5vw,72px)}
+.about-end{padding:var(--sec) var(--pad);text-align:center}
+.about-end .hl{color:var(--volt)}
+.about-end p{max-width:52ch;margin:24px auto 32px;color:#d6d2c7}
+.about-end-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+#nav-links a[aria-current=page]::after{transform:scaleX(1)}
