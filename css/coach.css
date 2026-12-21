@@ -453,3 +453,7 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
   body.home #contact,body.home #programs,body.home #how,body.home #about,body.home #faq,body.home #thanks,body.home #book,body.home #challenge-hub,body.home #stats,body.home #specialties,body.home #reviews,body.home .anchor-alias{scroll-margin-top:128px}
 }
 @media (min-width:1101px) and (max-width:1149px){body.home .brand img{width:clamp(166px,calc(166px + (100vw - 1101px) * 0.65),197px)}}
+
+/* Dec 21 2026: card button alignment. Keep each program button label on one line so all buttons share the same height and line. */
+.card-buy{white-space:nowrap}
+@media (min-width:1200px) and (max-width:1359px){.programs .card-buy{padding-left:14px;padding-right:14px}}
