@@ -14,9 +14,7 @@ body.home-rd{
 }
 body.home-rd .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 
-/* header: dark, so the approved full-color logo stays legible */
-body.home-rd .nav{background:#0e0e0c;border-bottom:1px solid #232320}
-body.home-rd #nav-links a:not(.btn){letter-spacing:.06em}
+/* header: unchanged from origin/main (transparent over the dark video hero, dark once scrolled) */
 
 /* shared type on the light canvas */
 body.home-rd .eyebrow{display:inline-block;margin:0 0 18px;padding:7px 13px;border-radius:999px;background:#fff4c2;color:#4a3a00;font:800 12px/1.2 var(--f-b);letter-spacing:.12em;text-transform:uppercase}
@@ -37,49 +35,6 @@ body.home-rd .quiet-link{font-weight:700;font-size:16px;color:var(--text);text-d
 body.home-rd .quiet-link:hover{text-decoration-color:var(--forest)}
 body.home-rd :focus-visible{outline:3px solid #1c4fd6;outline-offset:3px}
 body.home-rd .nav :focus-visible,body.home-rd .foot :focus-visible,body.home-rd .santosh :focus-visible{outline-color:var(--y)}
-
-/* HERO */
-body.home-rd .hero-pin{min-height:0;align-items:center;padding:clamp(120px,11vw,168px) var(--pad) clamp(56px,6vw,88px);background:radial-gradient(60% 50% at 80% 0%,rgba(255,202,16,.16) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#ffffff 0%,#f6f6f2 100%);overflow:hidden}
-body.home-rd .hero-copy{padding-left:0}
-body.home-rd .hero-copy .eyebrow{letter-spacing:.12em}
-body.home-rd .hero-title{font:800 clamp(36px,4.4vw,62px)/1.06 var(--f-b);letter-spacing:-.03em;text-transform:none;color:var(--text);margin:0 0 14px;text-wrap:balance}
-body.home-rd .hero-title .line{display:inline;overflow:visible;padding:0}
-body.home-rd .hero-title .accent{color:var(--forest)}
-body.home-rd .hero-tagline{margin:0 0 18px;font:800 clamp(15px,1.2vw,18px)/1.3 var(--f-b);letter-spacing:.02em;color:var(--text)}
-body.home-rd .hero-sub{color:var(--muted);max-width:54ch;font-size:clamp(16px,1.2vw,19px);line-height:1.6;margin:0 0 28px}
-body.home-rd .hero-facts{display:flex;flex-wrap:wrap;gap:14px 0;margin:36px 0 0;padding-top:24px;border-top:1px solid var(--line)}
-body.home-rd .hero-facts li{padding:0 22px;border-left:1px solid var(--line)}
-body.home-rd .hero-facts li:first-child{padding-left:0;border-left:0}
-body.home-rd .hero-facts b{display:block;font:800 22px/1.1 var(--f-b);letter-spacing:-.02em;color:var(--text)}
-body.home-rd .hero-facts span{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--soft)}
-body.home-rd .hero-photo{position:relative;width:100%;max-width:460px;margin:0;justify-self:end}
-body.home-rd .hero-photo picture{border-radius:20px;box-shadow:0 24px 60px rgba(14,14,12,.18)}
-body.home-rd .hero-photo-cap{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:2px;padding:12px 16px;border-radius:12px;background:rgba(14,14,12,.88);color:#fff}
-body.home-rd .hero-photo-cap b{font:800 15px/1.3 var(--f-b)}
-body.home-rd .hero-photo-cap span{font-size:13px;color:#d9d6cc}
-@media (min-width:900px){
-  body.home-rd .hero-pin{grid-template-columns:1.2fr .8fr;gap:5vw;padding-top:clamp(164px,12vw,184px)}
-  body.home-rd .hero-photo picture{aspect-ratio:4/5}
-}
-@media (max-width:899px){
-  body.home-rd .hero-pin{padding-top:140px;gap:28px}
-  body.home-rd .hero-photo{order:0;width:min(100%,360px);justify-self:start;margin:8px 0 0}
-  body.home-rd .hero-photo picture{aspect-ratio:4/3}
-  body.home-rd .hero-img{object-position:50% 22%}
-}
-@media (max-width:600px){
-  body.home-rd .hero-pin{padding-top:140px;padding-bottom:48px}
-  body.home-rd .hero-title{font-size:clamp(32px,9vw,40px);margin-bottom:12px}
-  body.home-rd .hero-sub{font-size:16px;margin-bottom:22px}
-  body.home-rd .hero-cta{display:grid;gap:10px}
-  body.home-rd .hero-cta .btn{justify-content:center;padding:15px 18px;font-size:15px}
-  body.home-rd .hero-facts{margin-top:26px;padding-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  body.home-rd .hero-facts li{padding:0 0 0 12px}
-  body.home-rd .hero-facts li:first-child{padding-left:0}
-  body.home-rd .hero-facts b{font-size:19px}
-  body.home-rd .hero-facts span{font-size:12px}
-  body.home-rd .hero-photo{width:100%;max-width:none}
-}
 
 /* SERVICES */
 body.home-rd .services{padding:var(--sec-y) 0;background:var(--cloud);border-top:1px solid var(--line)}
@@ -201,7 +156,17 @@ body.home-rd .specs .hl{color:var(--y)}
 body.home-rd .spec b{color:var(--bone)}
 body.home-rd .foot a:hover{color:var(--y)}
 body.home-rd .santosh .hl{color:#fff3d6}
-/* Mobile hero: keep the eyebrow pill on one line */
-@media (max-width:420px){body.home-rd .hero-copy .eyebrow{font-size:10.5px;letter-spacing:.08em;padding:6px 10px}}
 /* Align the Best for line across the 4 cards on desktop (card 01 title runs to 3 lines) */
 @media (min-width:1100px){body.home-rd .svc h3{min-height:3.6em}}
+
+/* ORIGINAL HERO (Salim, Dec 21: "Hero landing page as we had it"). Keep the hero and the header over it exactly as on origin/main:
+   undo the redesign's light-canvas type, pill eyebrow, rounded buttons and blue focus ring inside the hero only. */
+body.home-rd .hero{color:var(--bone)}
+body.home-rd .hero .eyebrow{display:block;padding:0;border-radius:0;background:none;color:var(--volt);letter-spacing:.22em}
+@media (max-width:640px){body.home-rd .hero-copy .eyebrow{letter-spacing:.16em}}
+body.home-rd .hero .btn{border-radius:999px;text-transform:uppercase;letter-spacing:.04em;font:800 15px/1 var(--f-b);padding:18px 26px;min-height:auto;--bg:var(--volt);--fg:var(--ink);border-color:var(--bg);box-shadow:none}
+body.home-rd .hero .btn:hover{--bg:var(--bone);border-color:var(--bg)}
+body.home-rd .hero .btn-ghost{background:transparent;color:var(--bone);border-color:rgba(244,241,234,.4)}
+body.home-rd .hero .btn-ghost:hover{border-color:var(--volt);color:var(--volt);background:transparent}
+@media (max-width:600px){body.home-rd .hero-cta .btn{padding:14px 18px;font-size:13px}}
+body.home-rd .hero :focus-visible{outline-color:var(--volt)}

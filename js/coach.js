@@ -69,7 +69,10 @@
       if (!id || id.length < 2) return;
       var t = $(id); if (!t) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(t, { duration: 1.3 }); else t.scrollIntoView({ behavior: 'smooth' });
+      // Home redesign preview: land the target just below the fixed header (scroll-margin is not applied by these jumps).
+      var navH = ($('.nav') || {}).offsetHeight || 0;
+      var off = document.body.classList.contains('home-rd') && id !== '#top' && id !== '#main' ? -(navH + 16) : 0;
+      if (lenis) lenis.scrollTo(t, { duration: 1.3, offset: off }); else if (off) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY + off, behavior: reduce ? 'auto' : 'smooth' }); else t.scrollIntoView({ behavior: 'smooth' });
     });
   });
 

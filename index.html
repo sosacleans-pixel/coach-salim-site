@@ -68,7 +68,7 @@
 <link rel="preload" href="fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="css/coach.css?v=19">
-<link rel="stylesheet" href="css/home-redesign.css?v=6">
+<link rel="stylesheet" href="css/home-redesign.css?v=7">
 </head>
 <body class="home home-rd">
 <a class="skip" href="#main">Skip to content</a>
@@ -86,28 +86,32 @@
 </header>
 
 <main id="main">
-<!-- 1. HERO: coaching first -->
+<!-- 1. HERO -->
 <section class="hero" id="top">
   <div class="hero-pin">
+    <div class="hero-bg" aria-hidden="true">
+      <!-- Slow-motion loop from Salim's training intro film by Jeff (SalimIntro_horiz_02.mp4), 2x slowed, muted -->
+      <!-- [html-validate-disable-next no-autoplay: muted decorative background loop, paused for reduced motion] -->
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/hero-loop-poster.jpg" tabindex="-1">
+        <source src="img/hero-loop.webm" type="video/webm">
+        <source src="img/hero-loop.mp4" type="video/mp4">
+      </video>
+      <span class="hero-shade"></span>
+      <span class="hero-ghost">MOVE</span>
+    </div>
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eb-name">Coach Salim Heyaime · </span>Online in English and Spanish · Based in Utah</p>
-      <h1 class="hero-title"><span class="line">Strength, mobility and nutrition coaching,</span> <span class="line accent">built around you.</span></h1>
-      <p class="hero-tagline">Move better. Feel better. Live better.</p>
-      <p class="hero-sub">Personalized strength, mobility, nutrition and accountability coaching, online in English and Spanish, plus in-person training in Salt Lake County, Utah. Nothing cookie-cutter: every plan is built around your life, your goals and your body.</p>
+      <p class="eyebrow"><span class="eb-name">Coach Salim Heyaime · </span>Online in English and Spanish across the USA and Worldwide · Based in Utah</p>
+      <h1 class="hero-title"><span class="sr">Coach Salim Heyaime: Online &amp; Utah Strength, Mobility and Nutrition Coaching</span><span class="line" data-split>Move better.</span><span class="line" data-split>Feel better.</span><span class="line accent" data-split>Live better.</span></h1>
+      <p class="hero-sub">Personalized strength, mobility, nutrition and accountability coaching. Nothing cookie-cutter: every plan is built around your life, your goals and your body.</p>
       <div class="hero-cta">
         <a class="btn" href="#contact">Request a free 15-minute intro call</a>
-        <a class="btn btn-ghost" href="#programs">See coaching services</a>
+        <a class="btn btn-ghost" href="#programs">See programs</a>
       </div>
-      <ul class="hero-facts" aria-label="Coaching at a glance">
-        <li><b>2017</b><span>Coaching since</span></li>
-        <li><b>5.0</b><span>Google rating from 6 reviews</span></li>
-        <li><b>EN / ES</b><span>Coaching in English and Spanish</span></li>
-      </ul>
     </div>
     <figure class="hero-photo">
       <picture><source srcset="img/salim-trail-600.webp 600w, img/salim-trail-900.webp 900w" sizes="(min-width: 900px) 36vw, 80vw" type="image/webp"><img class="hero-img" src="img/salim-trail-900.jpg" alt="Coach Salim Heyaime on a trail run in a cap and sport sunglasses, with a Utah valley and mountains behind him" width="900" height="1200" fetchpriority="high"></picture>
-      <figcaption class="hero-photo-cap"><b>Coach Salim Heyaime</b><span>Online coaching and in-person training in Utah</span></figcaption>
     </figure>
+    <a class="hero-scroll" href="#stats" aria-label="Scroll to content"><span></span></a>
   </div>
 </section>
 
@@ -303,7 +307,7 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/coach.js?v=3" defer></script>
+<script src="js/coach.js?v=4" defer></script>
 <script src="js/contact-form.js" defer></script>
 <script src="/js/external-links.js?v=3" defer></script>
 </body>
