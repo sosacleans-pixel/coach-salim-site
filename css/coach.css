@@ -495,3 +495,6 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 .coaching-help-terms{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;color:var(--volt)}
 /* Keep the home summary strip, including its CTA, inside one desktop screen below the fixed header */
 @media (min-width:1101px){.programs-summary{padding-top:56px}}
+
+/* Dec 21 2026 preview: prices removed from the home summary strip; scope line sits at the bottom so the 4 plans stay aligned */
+.programs-summary .plan .plan-line{margin-top:auto}
