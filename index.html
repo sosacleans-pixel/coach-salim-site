@@ -67,9 +67,10 @@
 <link rel="preload" href="fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="css/coach.css?v=18">
+<link rel="stylesheet" href="css/coach.css?v=19">
+<link rel="stylesheet" href="css/home-redesign.css?v=5">
 </head>
-<body class="home">
+<body class="home home-rd">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -85,109 +86,121 @@
 </header>
 
 <main id="main">
-<!-- 1. HERO -->
+<!-- 1. HERO: coaching first -->
 <section class="hero" id="top">
   <div class="hero-pin">
-    <div class="hero-bg" aria-hidden="true">
-      <!-- Slow-motion loop from Salim's training intro film by Jeff (SalimIntro_horiz_02.mp4), 2x slowed, muted -->
-      <!-- [html-validate-disable-next no-autoplay: muted decorative background loop, paused for reduced motion] -->
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/hero-loop-poster.jpg" tabindex="-1">
-        <source src="img/hero-loop.webm" type="video/webm">
-        <source src="img/hero-loop.mp4" type="video/mp4">
-      </video>
-      <span class="hero-shade"></span>
-      <span class="hero-ghost">MOVE</span>
-    </div>
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eb-name">Coach Salim Heyaime · </span>Online in English and Spanish across the USA and Worldwide · Based in Utah</p>
-      <h1 class="hero-title"><span class="sr">Coach Salim Heyaime: Online &amp; Utah Strength, Mobility and Nutrition Coaching</span><span class="line" data-split>Move better.</span><span class="line" data-split>Feel better.</span><span class="line accent" data-split>Live better.</span></h1>
-      <p class="hero-sub">Personalized strength, mobility, nutrition and accountability coaching. Nothing cookie-cutter: every plan is built around your life, your goals and your body.</p>
+      <p class="eyebrow"><span class="eb-name">Coach Salim Heyaime · </span>Online in English and Spanish · Based in Utah</p>
+      <h1 class="hero-title"><span class="line">Strength, mobility and nutrition coaching,</span> <span class="line accent">built around you.</span></h1>
+      <p class="hero-tagline">Move better. Feel better. Live better.</p>
+      <p class="hero-sub">Personalized strength, mobility, nutrition and accountability coaching, online in English and Spanish, plus in-person training in Salt Lake County, Utah. Nothing cookie-cutter: every plan is built around your life, your goals and your body.</p>
       <div class="hero-cta">
         <a class="btn" href="#contact">Request a free 15-minute intro call</a>
-        <a class="btn btn-ghost" href="#programs">See programs</a>
+        <a class="btn btn-ghost" href="#programs">See coaching services</a>
       </div>
+      <ul class="hero-facts" aria-label="Coaching at a glance">
+        <li><b>2017</b><span>Coaching since</span></li>
+        <li><b>5.0</b><span>Google rating from 6 reviews</span></li>
+        <li><b>EN / ES</b><span>Coaching in English and Spanish</span></li>
+      </ul>
     </div>
     <figure class="hero-photo">
       <picture><source srcset="img/salim-trail-600.webp 600w, img/salim-trail-900.webp 900w" sizes="(min-width: 900px) 36vw, 80vw" type="image/webp"><img class="hero-img" src="img/salim-trail-900.jpg" alt="Coach Salim Heyaime on a trail run in a cap and sport sunglasses, with a Utah valley and mountains behind him" width="900" height="1200" fetchpriority="high"></picture>
+      <figcaption class="hero-photo-cap"><b>Coach Salim Heyaime</b><span>Online coaching and in-person training in Utah</span></figcaption>
     </figure>
-    <a class="hero-scroll" href="#stats" aria-label="Scroll to content"><span></span></a>
   </div>
 </section>
 
-<!-- 3. PROGRAMS (summary strip; full cards live on /coaching/) -->
-<section class="programs programs-summary" id="programs">
-  <div class="sec-head">
-    <p class="eyebrow">Programs</p>
-    <h2 class="h2" data-reveal>Coaching that fits <span class="hl">your</span> schedule.</h2>
-    <p class="lede">Online coaching runs through the Salim Coach app: customized workouts based on your schedule and equipment, nutrition guidance based on how you actually eat, and daily accountability.</p>
-    <p class="programs-kickoff">After you sign up for online coaching, we book your kickoff call to go over your goals and set up your plan.</p>
-  </div>
-  <div class="plan-strip">
-    <article class="plan" data-service-slug="fitness-nutrition-text">
-      <p class="card-kind">Online</p>
-      <h3>Fitness, Nutrition &amp; Accountability via Text</h3>
-      <p class="plan-line">Train on your own schedule, with daily accountability by text.</p>
-    </article>
-    <article class="plan" data-service-slug="balanced-wellness-monthly">
-      <p class="card-kind">Online · 12-week commitment</p>
-      <h3>Balanced Wellness Monthly</h3>
-      <p class="plan-line">A live virtual session every week, plus full nutrition coaching.</p>
-    </article>
-    <article class="plan plan-feature" data-service-slug="balanced-wellness-6-month">
-      <p class="card-kind">Online · 6 months</p>
-      <h3>Balanced Wellness 6-Month</h3>
-      <p class="plan-line">A longer commitment for lasting change, with weekly live sessions.</p>
-    </article>
-    <article class="plan plan-photo" data-service-slug="utah-training">
-      <p class="card-kind">In person · Utah</p>
-      <h3>Utah Training · Salt Lake County</h3>
-      <p class="plan-line">In-person training in the gym, at home, on trails or in the mountains.</p>
-    </article>
-  </div>
-  <div class="plan-cta">
-    <a class="btn magnetic" href="coaching/">Compare plans &amp; start coaching</a>
-    <a class="plan-cta-alt" href="#contact">Request a free 15-minute intro call</a>
-  </div>
-  <div class="book">
-    <img src="img/book-800.webp" alt="A Challenge to Move book, paperback mockup" width="800" height="800" loading="lazy">
+<!-- 2. COACHING SERVICES (the star of the home page; full details and pricing live on /coaching/) -->
+<section class="services" id="programs" aria-labelledby="services-title">
+  <div class="wrap svc-head">
     <div>
-      <p class="eyebrow">The book</p>
-      <h3 class="h3">A Challenge to Move</h3>
-      <p>Your 22-day roadmap to move better and feel better: 7 minutes of movement a day, no equipment, with mindset shifts and habit science built in. It's for beginners, people coming back after a break, or anyone who wants a fresh start.</p>
-      <a class="btn btn-dark magnetic" href="https://www.amazon.com/dp/B0HN22P5F4?tag=jorgesheyaime-20" target="_blank" rel="noopener noreferrer">Get it on Amazon</a>
-      <p class="amz-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+      <p class="eyebrow">Coaching services</p>
+      <h2 class="h2" id="services-title">Coaching that fits <span class="hl">your</span> schedule.</h2>
+    </div>
+    <div class="svc-intro">
+      <p class="lede">Online coaching runs through the Salim Coach app: customized workouts based on your schedule and equipment, nutrition guidance based on how you actually eat, and daily accountability.</p>
+      <p class="svc-kickoff">After you sign up for online coaching, we book your kickoff call to go over your goals and set up your plan.</p>
     </div>
   </div>
+  <div class="wrap svc-grid">
+    <article class="svc" data-service-slug="fitness-nutrition-text">
+      <div class="svc-top"><span class="svc-num">01</span><p class="svc-kind">Online</p></div>
+      <h3>Fitness, Nutrition &amp; Accountability via Text</h3>
+      <p class="svc-best"><span>Best for</span> training on your own schedule.</p>
+      <p class="svc-desc">Train on your own schedule, with daily accountability by text.</p>
+      <ul class="svc-list"><li>Weekly customized workouts</li><li>Personalized nutrition guidance</li><li>Daily accountability check-ins</li><li>Unlimited in-app messaging</li></ul>
+      <a class="svc-link" href="coaching/">See details <span aria-hidden="true">&#8250;</span></a>
+    </article>
+    <article class="svc" data-service-slug="balanced-wellness-monthly">
+      <div class="svc-top"><span class="svc-num">02</span><p class="svc-kind">Online · 12-week commitment</p></div>
+      <h3>Balanced Wellness Monthly</h3>
+      <p class="svc-best"><span>Best for</span> weekly live virtual sessions.</p>
+      <p class="svc-desc">A live virtual session every week, plus full nutrition coaching.</p>
+      <ul class="svc-list"><li>1 live virtual session every week</li><li>Workouts updated weekly</li><li>Full nutrition coaching</li><li>Daily accountability in the app</li></ul>
+      <a class="svc-link" href="coaching/">See details <span aria-hidden="true">&#8250;</span></a>
+    </article>
+    <article class="svc svc-feature" data-service-slug="balanced-wellness-6-month">
+      <div class="svc-top"><span class="svc-num">03</span><p class="svc-kind">Online · 6 months</p></div>
+      <h3>Balanced Wellness 6-Month</h3>
+      <p class="svc-best"><span>Best for</span> a longer 6-month commitment.</p>
+      <p class="svc-desc">A longer commitment for lasting change, with weekly live sessions.</p>
+      <ul class="svc-list"><li>26 live virtual 1:1 sessions each 6-month term, plus 1 Meet &amp; Fit in your first term</li><li>Continuously updated workouts</li><li>Full nutrition coaching &amp; daily accountability</li></ul>
+      <a class="svc-link" href="coaching/">See details <span aria-hidden="true">&#8250;</span></a>
+    </article>
+    <article class="svc svc-utah" data-service-slug="utah-training">
+      <div class="svc-top"><span class="svc-num">04</span><p class="svc-kind">In person · Utah</p></div>
+      <h3>Utah Training · Salt Lake County</h3>
+      <p class="svc-best"><span>Best for</span> in-person training in Salt Lake County.</p>
+      <p class="svc-desc">In-person training in the gym, at home, on trails or in the mountains.</p>
+      <ul class="svc-list"><li>Functional strength &amp; conditioning</li><li>Running, trail running &amp; uphill/downhill technique</li><li>Endurance at elevation · road cycling</li></ul>
+      <a class="svc-link" href="coaching/">See details <span aria-hidden="true">&#8250;</span></a>
+    </article>
+  </div>
+  <div class="wrap svc-cta">
+    <a class="btn" href="coaching/">Compare plans &amp; start coaching</a>
+    <a class="quiet-link" href="#contact">Not sure which fits? Request a free 15-minute intro call</a>
+  </div>
 </section>
 
-<!-- 1b. THE BOOK (top) -->
-<section class="book-top" id="book" aria-labelledby="book-top-title">
-  <div class="book-top-inner">
-    <picture class="book-top-art"><source srcset="img/book-cover.webp" type="image/webp"><img src="img/book-cover.jpg" alt="A Challenge to Move book cover: Your 22-Day Roadmap to Move Better and Feel Better, by Salim Heyaime" width="625" height="1000" loading="lazy"></picture>
-    <div class="book-top-copy">
-      <p class="eyebrow">The book by Coach Salim</p>
-      <h2 class="book-top-title" id="book-top-title">A Challenge to Move</h2>
-      <p class="book-top-sub">Your 22-Day Roadmap to Move Better and Feel Better</p>
-      <p>Paperback on Amazon. It includes the companion app, the <strong><span style="white-space:nowrap">22-Day /</span> <span style="white-space:nowrap">7-Minute</span> Workout Challenge</strong>: guided 7-minute workouts, a 22-day calendar and a built-in exercise and rest timer.</p>
-      <div class="book-top-cta">
-        <a class="btn magnetic" href="https://www.amazon.com/dp/B0HN22P5F4?tag=jorgesheyaime-20" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
+<!-- 3. THE BOOK (shown once) -->
+<section class="book-sec" id="book" aria-labelledby="book-title">
+  <div class="wrap book-grid">
+    <picture class="book-art"><source srcset="img/book-cover.webp" type="image/webp"><img src="img/book-cover.jpg" alt="A Challenge to Move book cover: Your 22-Day Roadmap to Move Better and Feel Better, by Salim Heyaime" width="625" height="1000" loading="lazy"></picture>
+    <div class="book-copy">
+      <p class="eyebrow eyebrow-light">The book by Coach Salim</p>
+      <h2 class="h2" id="book-title">A Challenge to Move</h2>
+      <p class="book-sub">Your 22-Day Roadmap to Move Better and Feel Better</p>
+      <p class="book-text">A paperback you can read on your own: 7 minutes of movement a day, no equipment, with mindset shifts and habit science built in. It is for beginners, people coming back after a break, or anyone who wants a fresh start.</p>
+      <p class="book-includes"><span>Includes</span> the companion app, the <strong><span class="nowrap">22-Day /</span> <span class="nowrap">7-Minute</span> Workout Challenge</strong>: guided 7-minute workouts, a 22-day calendar and a built-in exercise and rest timer.</p>
+      <div class="book-cta">
+        <a class="btn magnetic" href="https://www.amazon.com/dp/B0HN22P5F4?tag=jorgesheyaime-20" target="_blank" rel="noopener noreferrer">Get the book on Amazon</a>
         <p class="amz-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 1c. HUB (apps, programs and the book) -->
-<section class="hub-link" id="challenge-hub" aria-label="Apps and programs from A Challenge to Move">
-  <div class="hub-link-inner">
-    <p class="eyebrow">Apps and programs</p>
-    <h2 class="h3" id="hub-link-title">A Challenge to Move</h2>
-    <p>Apps, programs and the book to move better, eat better and feel better.</p>
-    <a class="btn btn-dark" href="https://achallengetomove.com/" target="_blank" rel="noopener noreferrer">Visit A Challenge to Move</a>
+<!-- 4. APPS (A Challenge to Move apps and programs, separate from the book) -->
+<section class="apps-sec" id="challenge-hub" aria-labelledby="apps-title">
+  <div class="wrap apps-grid">
+    <div class="apps-copy">
+      <p class="eyebrow">The apps</p>
+      <h2 class="h2" id="apps-title">A Challenge to Move <span class="hl">apps and programs</span></h2>
+      <p class="lede">Guided challenge apps for training and habits, from Coach Salim, on the A Challenge to Move website. They are separate from the book, and you can use them with or without it.</p>
+      <a class="btn btn-ink" href="https://achallengetomove.com/" target="_blank" rel="noopener noreferrer">Explore the apps <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <ul class="apps-list" aria-label="Apps and programs on achallengetomove.com">
+      <li><b>22-Day / 7-Minute Workout</b><span>Companion app included with the book</span></li>
+      <li><b>5K and 10K plans</b><span>Walk to your first 5K, then run it faster or go to 10K</span></li>
+      <li><b>5K to Half Marathon</b><span>Build from 5K to 13.1 miles</span></li>
+      <li><b>30-Day Whole Food Plan</b><span>Whole-food eating, one step at a time</span></li>
+      <li><b>75 Adaptive</b><span>Show up every day, your way</span></li>
+      <li><b>75 All-In</b><span>One easy session every day for 75 days</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- 2. STATS (real only) -->
 <section class="stats" id="stats" aria-label="At a glance">
   <ul>
     <li class="stat"><b>2017</b><span>Coaching since</span></li>
