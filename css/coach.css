@@ -457,3 +457,41 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 /* Dec 21 2026: card button alignment. Keep each program button label on one line so all buttons share the same height and line. */
 .card-buy{white-space:nowrap}
 @media (min-width:1200px) and (max-width:1359px){.programs .card-buy{padding-left:14px;padding-right:14px}}
+
+/* Dec 21 2026 preview: coaching cards moved to /coaching/; home #programs becomes a compact summary strip */
+.programs-summary .programs-kickoff{margin:14px 0 0;max-width:70ch;font-size:15px;color:var(--mute)}
+.plan-strip{display:grid;gap:14px;padding:0 var(--pad);max-width:1400px;margin:0 auto}
+@media (min-width:760px){.plan-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.plan-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.plan{min-width:0;background:var(--ink-2);border:1px solid #2a2a26;border-radius:var(--r);padding:20px 22px 22px;display:flex;flex-direction:column}
+.plan .card-kind{margin:0 0 8px}
+.plan h3{font:400 clamp(22px,1.7vw,26px)/1.05 var(--f-d);text-transform:uppercase;margin:0 0 12px}
+.plan-price{margin:auto 0 6px;font-weight:800;font-size:16px;line-height:1.35;color:var(--volt)}
+.plan .plan-line{margin:0;font-size:15px;line-height:1.45;color:#cfcbc0}
+.plan-feature{background:var(--volt);color:var(--ink);border-color:var(--volt)}
+.plan-feature .card-kind{color:#3a3410}
+.plan-feature .plan-price{color:var(--ink)}
+.plan-feature .plan-line{color:#2a2608}
+.plan-photo{background:linear-gradient(160deg,var(--forest),#0f3a14)}
+.plan-photo .card-kind{color:#b9d0b4}
+.plan-photo .plan-line{color:#dfe9dc}
+.plan-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;padding:28px var(--pad) 0;text-align:center}
+.plan-cta-alt{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;color:var(--volt)}
+.programs-summary .book{margin-top:clamp(56px,6vw,88px)}
+@media (min-width:900px){.programs-summary{padding-bottom:72px}.programs-summary .sec-head{margin-bottom:24px}}
+
+/* /coaching/ page */
+.coaching-hero{max-width:1400px;margin:0 auto;padding:clamp(140px,15vw,200px) var(--pad) 0}
+.coaching-hero h1{max-width:18ch;margin:0 0 18px}
+.coaching-hero .hl{color:var(--volt)}
+.coaching-hero .lede{max-width:70ch}
+.coaching-kickoff{margin:14px 0 0;max-width:70ch;font-size:15px;color:var(--mute)}
+.coaching-programs{padding-top:clamp(32px,4vw,48px)}
+.coaching-help{max-width:1400px;margin:clamp(40px,5vw,64px) auto 0;padding:clamp(28px,4vw,44px) clamp(22px,4vw,40px);border:1px solid #2a2a26;border-radius:var(--r);text-align:center;margin-left:var(--pad);margin-right:var(--pad)}
+@media (min-width:1400px){.coaching-help{margin-left:auto;margin-right:auto}}
+.coaching-help .h3{margin:0 0 12px}
+.coaching-help p{max-width:56ch;margin:0 auto 24px;color:#d6d2c7}
+.coaching-help-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px}
+.coaching-help-terms{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;color:var(--volt)}
+/* Keep the home summary strip, including its CTA, inside one desktop screen below the fixed header */
+@media (min-width:1101px){.programs-summary{padding-top:56px}}

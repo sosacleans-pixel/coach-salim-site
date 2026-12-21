@@ -13,7 +13,7 @@
   var GENERAL_SLUG = '__general__';
 
   /** @type {{slug:string,title:string}[]} */
-  var services = $$('.card[data-service-slug]').map(function (card) {
+  var services = $$('.card[data-service-slug], .plan[data-service-slug]').map(function (card) {
     var h3 = card.querySelector('h3');
     return {
       slug: card.dataset.serviceSlug,

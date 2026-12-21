@@ -67,7 +67,7 @@
 <link rel="preload" href="fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="css/coach.css?v=16">
+<link rel="stylesheet" href="css/coach.css?v=17">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -76,7 +76,7 @@
   <a class="brand" href="#top" aria-label="Coach Salim Heyaime, home"><img src="img/logo-color.png" alt="Salim Coach" width="200" height="85"></a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
   <nav aria-label="Primary"><ul id="nav-links">
-    <li><a href="#programs">Coaching</a></li>
+    <li><a href="coaching/">Coaching</a></li>
     <li><a href="/foundations/" target="_blank" rel="noopener noreferrer">Start Free</a></li>
     <li><a href="https://achallengetomove.com/" target="_blank" rel="noopener noreferrer">Book &amp; Apps</a></li>
     <li><a href="https://santoshretreats.com" target="_blank" rel="noopener noreferrer">Retreats</a></li>
@@ -114,77 +114,43 @@
   </div>
 </section>
 
-<!-- 3. PROGRAMS -->
-<section class="programs" id="programs">
+<!-- 3. PROGRAMS (summary strip; full cards live on /coaching/) -->
+<section class="programs programs-summary" id="programs">
   <div class="sec-head">
     <p class="eyebrow">Programs</p>
     <h2 class="h2" data-reveal>Coaching that fits <span class="hl">your</span> schedule.</h2>
     <p class="lede">Online coaching runs through the Salim Coach app: customized workouts based on your schedule and equipment, nutrition guidance based on how you actually eat, and daily accountability.</p>
+    <p class="programs-kickoff">After you sign up for online coaching, we book your kickoff call to go over your goals and set up your plan.</p>
   </div>
-  <div class="cards">
-    <article class="card" data-service-slug="fitness-nutrition-text">
-      <span class="card-num">01</span><p class="card-kind">Online</p>
+  <div class="plan-strip">
+    <article class="plan" data-service-slug="fitness-nutrition-text">
+      <p class="card-kind">Online</p>
       <h3>Fitness, Nutrition &amp; Accountability via Text</h3>
-      <p class="card-best">Best for training on your own schedule.</p>
-      <p>A supportive option focused on building consistency without overwhelm. Clear structure, professional support, and the flexibility to train on your own schedule.</p>
-      <ul class="ticks"><li>Weekly customized workouts</li><li>Personalized nutrition guidance</li><li>Daily accountability check-ins</li><li>Unlimited in-app messaging</li></ul>
-      <div class="card-actions">
-        <div class="card-terms card-terms-short">
-        <p class="terms-head">$135, billed monthly. Month-to-month, no minimum.</p>
-        <p>Renews automatically every month until you cancel in <a href="https://coachsalimheyaime.trainerize.com" target="_blank" rel="noopener noreferrer">the Salim Coach web app</a> or by email. <a class="terms-more" href="coaching-terms/#text-coaching" target="_blank" rel="noopener noreferrer">Read full billing, cancellation and refund terms</a></p>
-        </div>
-        <a class="card-buy" href="https://www.trainerize.me/checkout/coachsalimheyaime/Coach.Salim?planGUID=115363d7b23a421e9434ab622904847c" target="_blank" rel="noopener noreferrer">Start coaching</a>
-        <a class="card-alt" href="?service=fitness-nutrition-text#contact">Not sure yet? Request a free 15-minute intro call</a>
-      </div>
+      <p class="plan-price">$135, billed monthly</p>
+      <p class="plan-line">Train on your own schedule, with daily accountability by text.</p>
     </article>
-    <article class="card" data-service-slug="balanced-wellness-monthly">
-      <span class="card-num">02</span><p class="card-kind">Online · 12-week commitment</p>
+    <article class="plan" data-service-slug="balanced-wellness-monthly">
+      <p class="card-kind">Online · 12-week commitment</p>
       <h3>Balanced Wellness Monthly</h3>
-      <p class="card-best">Best for weekly live virtual sessions.</p>
-      <p>Consistent support with a clear plan. Coaching starts with a 12-week commitment, paid once, with the option to continue month-to-month at $220 after. Built to keep you on track, build strength and improve mobility, with room to adapt as your goals and schedule change.</p>
-      <ul class="ticks"><li>1 live virtual session every week</li><li>Workouts updated weekly</li><li>Full nutrition coaching</li><li>Daily accountability in the app</li></ul>
-      <div class="card-actions">
-        <div class="card-terms card-terms-short">
-        <p class="terms-head">$660 one-time payment for your first 12 weeks.</p>
-        <p>No automatic renewal after 12 weeks. Continue month-to-month at $220/month anytime. <a class="terms-more" href="coaching-terms/#balanced-wellness-monthly" target="_blank" rel="noopener noreferrer">Read full billing, cancellation and refund terms</a></p>
-        </div>
-        <a class="card-buy" href="https://www.trainerize.me/checkout/coachsalimheyaime/Coach.Salim?planGUID=5783b85b350c4e2783c4def7b51e727a&amp;mode=checkout" target="_blank" rel="noopener noreferrer">Start coaching</a>
-        <a class="card-alt" href="?service=balanced-wellness-monthly#contact">Not sure yet? Request a free 15-minute intro call</a>
-      </div>
+      <p class="plan-price">$660 one-time for your first 12 weeks</p>
+      <p class="plan-line">A live virtual session every week, plus full nutrition coaching.</p>
     </article>
-    <article class="card card-feature" data-service-slug="balanced-wellness-6-month">
-      <span class="card-num">03</span><p class="card-kind">Online · 6 months</p>
+    <article class="plan plan-feature" data-service-slug="balanced-wellness-6-month">
+      <p class="card-kind">Online · 6 months</p>
       <h3>Balanced Wellness 6-Month</h3>
-      <p class="card-best">Best for a longer 6-month commitment.</p>
-      <p>A longer-term program built for meaningful, lasting change, with the time and structure to progress with intention and build habits that carry well beyond it.</p>
-      <ul class="ticks"><li>26 live virtual 1:1 sessions each 6-month term, plus 1 Meet &amp; Fit in your first term</li><li>Continuously updated workouts</li><li>Full nutrition coaching &amp; daily accountability</li></ul>
-      <div class="card-actions">
-        <div class="card-terms card-terms-short">
-        <p class="terms-head">$1,188 for your first 6 months, charged once.</p>
-        <p>Renews automatically every 6 months at $1,188 until you cancel in <a href="https://coachsalimheyaime.trainerize.com" target="_blank" rel="noopener noreferrer">the Salim Coach web app</a> or by email. <a class="terms-more" href="coaching-terms/#balanced-wellness-6-month" target="_blank" rel="noopener noreferrer">Read full billing, cancellation and refund terms</a></p>
-        </div>
-        <a class="card-buy" href="https://www.trainerize.me/checkout/coachsalimheyaime/Coach.Salim?planGUID=1edf21c5c6e642bbaf0367440eb95eb7" target="_blank" rel="noopener noreferrer">Start coaching</a>
-        <a class="card-alt" href="?service=balanced-wellness-6-month#contact">Not sure yet? Request a free 15-minute intro call</a>
-      </div>
+      <p class="plan-price">$1,188 for your first 6 months</p>
+      <p class="plan-line">A longer commitment for lasting change, with weekly live sessions.</p>
     </article>
-    <article class="card card-photo" data-service-slug="utah-training">
-      <span class="card-num">04</span><p class="card-kind">In person · Utah</p>
+    <article class="plan plan-photo" data-service-slug="utah-training">
+      <p class="card-kind">In person · Utah</p>
       <h3>Utah Training · Salt Lake County</h3>
-      <p class="card-best">Best for in-person training in Salt Lake County.</p>
-      <p>Train in the gym, at a home gym, on the trails or in the mountains, with real-time coaching and Utah's elevation and terrain behind you. Multi-session packages and half- or full-day experiences are available.</p>
-      <ul class="ticks"><li>Functional strength &amp; conditioning</li><li>Running, trail running &amp; uphill/downhill technique</li><li>Endurance at elevation · road cycling</li><li>Winter-sports prep · recovery · yoga &amp; breathwork</li><li>Training at your lodging for visiting clients</li></ul>
-      <div class="card-actions">
-        <div class="card-terms card-terms-short">
-        <p class="terms-head">In-person training in Salt Lake County, Utah.</p>
-        <p>Email for current pricing.</p>
-        </div>
-        <a class="card-buy" href="?service=utah-training#contact">Book a free intro call</a>
-        <span class="card-alt-spacer" aria-hidden="true">Not sure yet? Request a free 15-minute intro call</span>
-      </div>
+      <p class="plan-price">Email for current pricing</p>
+      <p class="plan-line">In-person training in the gym, at home, on trails or in the mountains.</p>
     </article>
   </div>
-  <div class="sec-head programs-next">
-    <p class="lede">After you sign up for online coaching, we book your kickoff call to go over your goals and set up your plan.</p>
+  <div class="plan-cta">
+    <a class="btn magnetic" href="coaching/">Compare plans &amp; start coaching</a>
+    <a class="plan-cta-alt" href="#contact">Request a free 15-minute intro call</a>
   </div>
   <div class="book">
     <img src="img/book-800.webp" alt="A Challenge to Move book, paperback mockup" width="800" height="800" loading="lazy">
