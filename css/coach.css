@@ -498,3 +498,9 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 
 /* Dec 21 2026 preview: prices removed from the home summary strip; scope line sits at the bottom so the 4 plans stay aligned */
 .programs-summary .plan .plan-line{margin-top:auto}
+
+/* Bolt 1 (U5): mobile tap targets. Text links get a 44 px tall tap area on phones. Padding only, no color, font or layout change on desktop. */
+@media (max-width:759px){
+  .svc-link,.quiet-link,.rev-more a,.card-alt,.terms-more,.social a,.foot-small a,.cta-mail a,.cta-privacy a,.priv a,.priv-head a:not(.brand),.fd-fine a,.fd-privacy a,.fd-foot a,footer a,.card-terms a{display:inline-flex;align-items:center;min-height:44px}
+  .card-terms-short .terms-more{display:inline-flex}
+}

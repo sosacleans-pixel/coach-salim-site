@@ -4,6 +4,9 @@
   /* ---- GA4 events (same names and params on every Coach Salim site) ----
      amazon_click  : link to amazon.com / a.co / amzn.to -> link_url, link_text, asin, page_location
      buy_app_click : link to buy.stripe.com              -> link_url, product
+     checkout_click: Trainerize checkout link (trainerize.me/checkout/) -> plan
+                     plan is one of: text, balanced_monthly, balanced_6_month
+     intro_call_click: link to the contact form (#contact) or an intro-call CTA -> link_text, page_location
      generate_lead : <form data-ga-lead="form_name"> submitted (after the site's own validation)
      No names, emails or other personal data are ever sent. Links keep working as normal:
      we never call preventDefault, and transport_type 'beacon' lets the hit survive navigation. */
@@ -18,6 +21,12 @@
     return t.replace(/\s+/g, ' ').trim().slice(0, 100);
   }
   var AMAZON = /(^|\.)(amazon\.com|a\.co|amzn\.to)$/i;
+  // Trainerize checkout planGUID -> plan name (public product ids, not personal data).
+  var PLANS = {
+    '115363d7b23a421e9434ab622904847c': 'text',
+    '5783b85b350c4e2783c4def7b51e727a': 'balanced_monthly',
+    '1edf21c5c6e642bbaf0367440eb95eb7': 'balanced_6_month'
+  };
 
   // One delegated listener (capture phase, so other handlers can't swallow it).
   document.addEventListener('click', function (e) {
@@ -38,6 +47,18 @@
       send('buy_app_click', {
         link_url: u.href,
         product: a.getAttribute('data-product') || label(a),
+        transport_type: 'beacon'
+      });
+    }
+    if (/(^|\.)trainerize\.me$/i.test(u.hostname) && /\/checkout\//.test(u.pathname)) {
+      var plan = PLANS[u.searchParams.get('planGUID') || ''];
+      if (plan) send('checkout_click', { plan: plan, transport_type: 'beacon' });
+    }
+    var sameSite = u.hostname === location.hostname;
+    if ((sameSite && u.hash === '#contact') || /intro call/i.test(label(a))) {
+      send('intro_call_click', {
+        link_text: label(a),
+        page_location: location.origin + location.pathname,
         transport_type: 'beacon'
       });
     }
