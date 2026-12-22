@@ -11,7 +11,7 @@ h1, h2, h3, .app-h1, .timer .t { font-weight: 800; letter-spacing: -0.01em; }
 
 .app-top { background: rgba(244, 245, 250, 0.96); border-bottom: 1px solid var(--v3-line); }
 .app-top a.app-link { color: var(--v3-ink); display: inline-flex; align-items: center; gap: 8px; }
-.app-top a.app-link::before { content: ""; display: inline-block; width: 32px; height: 32px; background: url("/foundations/app/icons/icon.svg") center / contain no-repeat; }
+.app-top a.app-link::before { content: ""; display: inline-block; width: 32px; height: 32px; background: url("/foundations/app/icons/icon.svg?v=logos") center / contain no-repeat; }
 .app-top a.app-link:hover { color: var(--v3-accent); }
 
 .eyebrow, .app-crumb, .app-card .k, .ex .n { color: var(--v3-accent); }
