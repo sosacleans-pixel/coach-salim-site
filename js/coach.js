@@ -129,7 +129,7 @@
     tl.addLabel('s0');
     for (var i = 1; i < steps.length; i++) {
       tl.to(steps[i - 1], { autoAlpha: 0, y: -60, scale: .96, duration: .4 })
-        .to(steps[i], { autoAlpha: 1, y: 0, duration: .5 }, '<.25')
+        .to(steps[i], { autoAlpha: 1, y: 0, duration: .5 }, '<')
         .to('.how-rail span', { width: ((i + 1) / steps.length * 100) + '%', duration: .6 }, '<')
         .addLabel('s' + i);
     }
@@ -158,4 +158,27 @@
   if (!v) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; return; }
   var p = v.play(); if (p && p.catch) p.catch(function () {});
+})();
+
+/* Bolt 3 U3: position dots for the mobile reviews swipe row (decorative, aria-hidden). */
+(function () {
+  var track = document.querySelector('.rev-track');
+  var dots = document.querySelector('.rev-cue .rev-dots');
+  if (!track || !dots) return;
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.rev'));
+  cards.forEach(function () { dots.appendChild(document.createElement('i')); });
+  var marks = Array.prototype.slice.call(dots.children);
+  function update() {
+    var max = track.scrollWidth - track.clientWidth;
+    var idx;
+    if (max > 0 && track.scrollLeft >= max - 2) idx = cards.length - 1;
+    else {
+      var base = cards[0].offsetLeft, best = Infinity; idx = 0;
+      cards.forEach(function (c, i) { var d = Math.abs((c.offsetLeft - base) - track.scrollLeft); if (d < best) { best = d; idx = i; } });
+    }
+    marks.forEach(function (m, i) { m.classList.toggle('is-on', i === idx); });
+  }
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();

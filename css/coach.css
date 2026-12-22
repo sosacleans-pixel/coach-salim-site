@@ -229,6 +229,10 @@ html.nav-lock,html.nav-lock body{overflow:hidden}
 .rev-more a{color:var(--volt);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
 .rev-disclaimer{padding:0 var(--pad);max-width:1400px;margin:6px auto 0;color:var(--mute);font-size:12px;font-weight:500;line-height:1.35;letter-spacing:.01em}
 @media (min-width:1100px){.rev-track{display:block;columns:3;column-gap:18px;overflow:visible}.rev{break-inside:avoid;margin:0 0 18px;width:100%}}
+/* Bolt 3 U3: quiet swipe cue and position dots under the mobile reviews row. */
+.rev-cue{display:none}
+@media (max-width:1099px){.rev-cue{display:flex;align-items:center;gap:12px;max-width:1400px;margin:12px auto 0;padding:0 var(--pad);color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.04em}.rev-dots{display:inline-flex;gap:7px}.rev-dots i{display:block;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .2s,transform .2s}.rev-dots i.is-on{opacity:1;transform:scale(1.25)}}
+body.home-rd .rev-cue{color:var(--soft);max-width:var(--max)}
 
 /* santosh */
 .santosh{padding:0 var(--pad) var(--sec)}
@@ -417,6 +421,8 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
   .about-page .how-pin{align-items:start;align-content:start;padding-top:56px}
   /* Bolt 2 U1: while pinned on desktop, keep the heading and step numbers below the fixed header. */
   .about-page .how-pin{padding-top:80px}
+  /* Bolt 3 U1: extra desktop clearance so the eyebrow and step card top also sit below the fixed header. */
+  .about-page .how-pin{padding-top:112px}
   /* Reduced motion or no GSAP: the four steps are stacked, so trim the padding under step 04 and above the FAQ. */
   html.reduced .about-page .how-pin,html.no-gsap .about-page .how-pin{padding-bottom:48px}
   html.reduced .about-page .faq,html.no-gsap .about-page .faq{padding-top:48px}
