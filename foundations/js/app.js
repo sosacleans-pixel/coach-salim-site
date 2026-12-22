@@ -17,6 +17,18 @@
     return n;
   }
 
+  /* ---- legal links (Step 5 Bolt 1, B1-U3): Consumer health data privacy and Health and safety live on achallengetomove.com ---- */
+  function legalLinks() {
+    var link = function (href, text) { return el('a', { href: href, target: '_blank', rel: 'noopener', text: text }); };
+    var sep = function () { return document.createTextNode(' \u00b7 '); };
+    return el('p', { class: 'app-legal' }, [
+      el('span', { text: 'General fitness information, not medical advice. ' }),
+      link('https://achallengetomove.com/health-safety/', 'Health and safety'), sep(),
+      link('/privacy/#foundations', 'Privacy'), sep(),
+      link('https://achallengetomove.com/privacy/consumer-health-data/', 'Consumer health data privacy')
+    ]);
+  }
+
   /* ---- member gate ---- */
   var member = null;
   try { member = JSON.parse(localStorage.getItem(cfg.memberKey) || 'null'); } catch (e) {}
@@ -25,7 +37,8 @@
       el('p', { class: 'eyebrow', text: 'Foundational Strength' }),
       el('h1', { class: 'app-h1', text: 'Enter your email to start' }),
       el('p', { class: 'app-sub', text: 'The program is free. Add your email once, and it opens on this device.' }),
-      el('a', { class: 'btn btn-xl', href: '/foundations/join/', text: 'Start free' })
+      el('a', { class: 'btn btn-xl', href: '/foundations/join/', text: 'Start free' }),
+      legalLinks()
     ]));
     return;
   }
@@ -263,6 +276,7 @@
     else view = notFound();
     root.textContent = '';
     root.appendChild(view);
+    root.appendChild(legalLinks());
     timerBar.hidden = !(parts[0] === 'w' && parts[2] && parts[2] !== 'e');
     window.scrollTo(0, 0);
     root.focus({ preventScroll: true });
