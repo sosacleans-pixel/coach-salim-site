@@ -512,3 +512,6 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
   .svc-link,.quiet-link,.rev-more a,.card-alt,.terms-more,.social a,.foot-small a,.cta-mail a,.cta-privacy a,.priv a,.priv-head a:not(.brand),.fd-fine a,.fd-privacy a,.fd-foot a,footer a,.card-terms a{display:inline-flex;align-items:center;min-height:44px}
   .card-terms-short .terms-more{display:inline-flex}
 }
+
+/* Step 5 Bolt 2 (B2-U2): 44 px minimum tap target for the consult terms link */
+.coaching-consult .coaching-help-terms{display:inline-flex;align-items:center;min-height:44px}
