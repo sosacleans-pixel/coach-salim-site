@@ -69,3 +69,18 @@ a { text-decoration-color: var(--v3-accent); }
 /* The live streak card (#fe-preview) is fixed over the bottom of the app (about 317 px on mobile, 282 px on desktop),
    so leave enough room below the legal links to scroll them clear of it. */
 .app-main { padding-bottom: 360px; }
+
+/* Step 5 Bolt 3 (B3-U3): mobile tap targets at least 44 px for the header app link, legal links and the streak card button. Layout and copy unchanged. */
+@media (max-width: 640px) {
+  .app-top a.app-link { min-height: 44px; }
+  .app-legal a, #fe-preview a, .fe-card a, .fe-ask a, .fe-set a {
+    display: inline-block; box-sizing: border-box; min-height: 44px; min-width: 44px;
+    padding: 12px 4px; line-height: 20px; text-align: center; vertical-align: middle;
+  }
+  #fe-open, #fe-toggle { min-height: 44px !important; box-sizing: border-box; }
+  a.app-crumb { display: inline-flex; align-items: center; min-height: 44px; }
+  .weeknav a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+  .timer button, .sets button, .blk button, main button { min-height: 44px; box-sizing: border-box; }
+  main a[href]:not(.btn):not(.app-card) { display: inline-flex; align-items: center; min-height: 44px; }
+  main summary { display: flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+}
