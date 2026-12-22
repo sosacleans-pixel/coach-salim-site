@@ -415,6 +415,8 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
   .about-page .about{padding-bottom:40px}
   .about-page .about-art{top:112px}
   .about-page .how-pin{align-items:start;align-content:start;padding-top:56px}
+  /* Bolt 2 U1: while pinned on desktop, keep the heading and step numbers below the fixed header. */
+  .about-page .how-pin{padding-top:80px}
   /* Reduced motion or no GSAP: the four steps are stacked, so trim the padding under step 04 and above the FAQ. */
   html.reduced .about-page .how-pin,html.no-gsap .about-page .how-pin{padding-bottom:48px}
   html.reduced .about-page .faq,html.no-gsap .about-page .faq{padding-top:48px}
