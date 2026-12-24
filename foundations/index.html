@@ -29,17 +29,20 @@
 <link rel="preload" href="/fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/css/coach.css?v=21">
-<link rel="stylesheet" href="/foundations/css/foundations.css?v=5">
+<link rel="stylesheet" href="/css/coach.css?v=24">
+<link rel="stylesheet" href="/foundations/css/foundations.css?v=6">
 </head>
-<body>
+<body class="foundations-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="fd-head">
-  <a class="brand" href="/" aria-label="Coach Salim Heyaime, home" target="_blank" rel="noopener noreferrer"><img src="/img/logo-color.png" alt="Salim Coach" width="160" height="68"></a>
-  <nav aria-label="Primary"><ul>
-    <li class="hide-s"><a href="/foundations/#weeks">The 2 weeks</a></li>
-    <li class="hide-s"><a href="/foundations/#rhythm">Your week</a></li>
-    <li><a class="btn btn-sm" href="/foundations/join/" target="_blank" rel="noopener noreferrer">Start free</a></li>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Coach Salim Heyaime, home" target="_blank" rel="noopener noreferrer"><img src="/img/logo-color.png" alt="Salim Coach" width="200" height="85"></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
+  <nav aria-label="Primary"><ul id="nav-links">
+    <li><a href="/about/" target="_blank" rel="noopener noreferrer">About</a></li>
+    <li><a href="/coaching/" target="_blank" rel="noopener noreferrer">Coaching</a></li>
+    <li><a href="/foundations/" aria-current="page">Start Free</a></li>
+    <li><a href="https://achallengetomove.com/" target="_blank" rel="noopener noreferrer">Book &amp; Apps</a></li>
+    <li><a href="https://santoshretreats.com" target="_blank" rel="noopener noreferrer">Retreats</a></li>
   </ul></nav>
 </header>
 <main id="main">
@@ -48,6 +51,11 @@
     <p class="eyebrow">Foundational Strength</p>
     <div class="fd-pills"><span class="fd-pill is-volt">Free</span><span class="fd-pill">2 weeks</span><span class="fd-pill">4 workouts a week</span><span class="fd-pill">Optional 5th day</span><span class="fd-pill">Bodyweight to weights</span></div>
     <h1>Start here, and <span class="hl">build your base</span></h1>
+    <nav class="about-jump fd-jump" aria-label="On this page">
+      <a href="#weeks">The 2 weeks</a>
+      <a href="#rhythm">Your week</a>
+      <a href="/foundations/join/" target="_blank" rel="noopener noreferrer">Start free</a>
+    </nav>
     <p class="fd-sub">A gift from me to you. If you are just starting, I think these 2 weeks are a must before you start a heavier lifting program.</p>
     <p>I made this free 2-week program so you can learn the movements and build a base for everyday life and the outdoors. Week 1 is bodyweight only. Week 2 adds a light weight. Four workouts a week, plus an optional 5th day.</p>
     <div class="fd-cta-row"><a class="btn btn-xl" href="/foundations/join/" target="_blank" rel="noopener noreferrer">Start the free program</a><a class="btn btn-ghost" href="#weeks">See the 2 weeks</a></div>
@@ -132,6 +140,7 @@
 </footer>
 <script src="/foundations/js/config.js?v=3"></script>
 <script src="/foundations/js/cta.js?v=3"></script>
+<script src="/js/coach.js?v=6" defer></script>
 <script src="/js/external-links.js?v=3" defer></script>
 </body>
 </html>

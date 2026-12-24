@@ -3,7 +3,7 @@
 .fd-head nav ul{display:flex;gap:26px;align-items:center}
 .fd-head nav a:not(.btn){font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .fd-head nav a:not(.btn):hover{color:var(--volt)}
-@media (max-width:700px){.fd-head nav li.hide-s{display:none}.fd-head nav ul{gap:12px}.brand img{width:112px}}
+@media (max-width:700px){.fd-head nav li.hide-s{display:none}.fd-head nav ul{gap:12px}.fd-head .brand img{width:112px}}
 .fd-wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
 .fd-sec{padding:var(--sec) 0}
 .fd-sec + .fd-sec{padding-top:0}
@@ -11,6 +11,8 @@
 .fd-lede{max-width:62ch;color:#d9d5ca;font-size:1.06em}
 
 /* hero */
+.foundations-page .fd-hero{padding-top:clamp(150px,16vw,210px)}
+.fd-jump{margin:0 0 22px}
 .fd-hero{display:grid;gap:36px;align-items:center;padding:clamp(24px,5vw,64px) var(--pad) var(--sec);max-width:1300px;margin:0 auto}
 .fd-hero h1{font:400 clamp(48px,7vw,100px)/.88 var(--f-d);text-transform:uppercase;margin:0 0 22px}
 .fd-hero h1 .hl{display:block}
