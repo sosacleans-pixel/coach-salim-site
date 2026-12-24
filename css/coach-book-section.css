@@ -624,7 +624,7 @@ body.home-rd .santosh .santosh-credit a { color: inherit; text-decoration: under
 }
 #book.csb-book .csb-cover:hover img { transform: rotate(-2deg) rotateY(-6deg) translateY(-4px); }
 #book.csb-book .csb-phone {
-  transform: rotate(4deg);
+  transform: none;
   margin-top: 18px;
 }
 #book.csb-book .csb-app-id {
@@ -643,5 +643,4 @@ body.home-rd .santosh .santosh-credit a { color: inherit; text-decoration: under
 @media (max-width: 680px) {
   #book.csb-book .csb-stage { row-gap: 28px; }
   #book.csb-book .csb-cover { transform: rotate(-2deg); }
-  #book.csb-book .csb-phone { transform: rotate(3deg); }
 }
