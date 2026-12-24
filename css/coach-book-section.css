@@ -600,3 +600,19 @@ body.home-rd .santosh .santosh-credit a { color: inherit; text-decoration: under
   #book.csb-book .csb-tab { padding: 6px 8px; font-size: 12px; }
   #book.csb-book .csb-demo-cap { white-space: normal; }
 }
+
+#book.csb-book .csb-app-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--csb-text);
+}
+#book.csb-book .csb-app-id img {
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  box-shadow: 0 0 0 1px rgba(255, 202, 16, 0.45), 0 10px 24px -8px rgba(0, 0, 0, 0.8);
+}
