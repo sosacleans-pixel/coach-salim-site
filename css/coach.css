@@ -131,7 +131,7 @@ html.nav-lock,html.nav-lock body{overflow:hidden}
 .card:hover{border-color:var(--volt)}
 .card-num{font:400 56px/1 var(--f-d);color:transparent;-webkit-text-stroke:1px var(--volt)}
 .card-kind{margin:16px 0 8px;font:800 11px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.card h3{font:400 clamp(28px,2.3vw,34px)/1 var(--f-d);text-transform:uppercase;margin-bottom:14px}
+.card h2,.card h3{font:400 clamp(28px,2.3vw,34px)/1 var(--f-d);text-transform:uppercase;margin-bottom:14px}
 .card p{color:#cfcbc0;margin:0 0 18px;font-size:15px}
 .ticks{margin-bottom:24px;display:grid;gap:9px;font-size:14px;font-weight:600}
 .ticks li{position:relative;padding-left:24px}
@@ -439,7 +439,7 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
   .programs .card{padding:22px 24px 20px}
   .programs .card-num{font-size:44px;line-height:1}
   .programs .card-kind{margin:10px 0 6px}
-  .programs .card h3{margin-bottom:10px}
+  .programs .card h2,.programs .card h3{margin-bottom:10px}
   .programs .card-best{margin:-2px 0 10px}
   .programs .card p{margin-bottom:12px}
   .programs .ticks{margin-bottom:16px;gap:7px}
@@ -505,7 +505,7 @@ a,button,summary,select,label,[role=button],.btn,input[type=submit],input[type=c
 
 /* Bolt 1 (U5): mobile tap targets. Text links get a 44 px tall tap area on phones. Padding only, no color, font or layout change on desktop. */
 @media (max-width:759px){
-  .svc-link,.quiet-link,.rev-more a,.card-alt,.terms-more,.social a,.foot-small a,.cta-mail a,.cta-privacy a,.priv a,.priv-head a:not(.brand),.fd-fine a,.fd-privacy a,.fd-foot a,footer a,.card-terms a{display:inline-flex;align-items:center;min-height:44px}
+  .svc-link,.quiet-link,.rev-more a,.card-alt,.terms-more,.social a,.foot-small a,.cta-mail a,.cta-privacy a,.priv a,.priv-head a:not(.brand),.fd-fine a,.fd-privacy a,.fd-foot a,footer a,.card-terms a,.coaching-more a,.seo-lang a,.seo-sec a,.coaching-help-terms{display:inline-flex;align-items:center;min-height:44px}
   .card-terms-short .terms-more{display:inline-flex}
 }
 

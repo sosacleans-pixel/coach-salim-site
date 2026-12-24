@@ -212,7 +212,12 @@
   }
 
   function validateForm() {
-    return validateName() && validateEmail() && validatePhone() && validateService() && validateMessage();
+    var okName = validateName();
+    var okEmail = validateEmail();
+    var okPhone = validatePhone();
+    var okService = validateService();
+    var okMsg = validateMessage();
+    return okName && okEmail && okPhone && okService && okMsg;
   }
 
   function prepareServiceForSubmit() {

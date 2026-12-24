@@ -1,8 +1,8 @@
 /* Links that should open in a new tab (fallback for links added by JavaScript or missed in the HTML).
    - Any http(s) link whose hostname differs from this page's
-   - Same-site links that lead to a different page (for example /about/, or /#programs from /about/)
    - mailto: links (so the inbox or mail app opens without leaving the site)
-   Each gets target="_blank" rel="noopener noreferrer", so the original page stays open.
+   Each external link gets target="_blank" rel="noopener noreferrer".
+   Same-site links stay in the same tab, including links to another page on this site.
    Same-page links stay in the same tab: #anchor jumps, ?service=...#contact card links,
    skip-to-content links, hash routes such as #/, and links back to the current page.
    tel:, sms: and javascript: links are never touched.
@@ -27,13 +27,23 @@
     var u;
     try { u = new URL(href, location.href); } catch (e) { return false; }
     if (!/^https?:$/.test(u.protocol)) return false;
-    if (u.hostname !== location.hostname) return true;
-    return normPath(u.pathname) !== normPath(location.pathname);
+    return u.hostname !== location.hostname;
+  }
+  function isSameSite(href) {
+    if (/^(#|\?|mailto:|tel:|sms:|javascript:)/i.test(href)) return false;
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return false; }
+    return /^https?:$/.test(u.protocol) && u.hostname === location.hostname;
   }
   function fix(a) {
     if (!a || !a.getAttribute) return;
     var href = a.getAttribute('href');
     if (href === null) return;
+    if (isSameSite(href)) {
+      // Same-site links stay in this tab, even if older markup asked for a new tab.
+      if ((a.getAttribute('target') || '').toLowerCase() === '_blank') a.removeAttribute('target');
+      return;
+    }
     if (a.hasAttribute('target')) {
       // Leave an explicit target alone, but complete rel on links that already open a new tab.
       if ((a.getAttribute('target') || '').toLowerCase() === '_blank' && shouldOpenNewTab(href)) addRel(a);

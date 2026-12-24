@@ -344,7 +344,7 @@ window.FOUNDATIONS = (function () {
 
   var nextStep = {
     title: 'Keep training with Coach Salim',
-    body: 'If you\'d like to keep training, request a free intro call to talk about Coach Salim\'s monthly coaching. Balanced Wellness Monthly is $660 upfront for a 12-week (3-month) coaching package, with no automatic renewal. You\'ll get the full price, refund and cancellation terms before you pay.',
+    body: 'If you\'d like to keep training, request a free intro call to talk about Coach Salim\'s monthly coaching. Balanced Wellness Monthly is a 12-week (3-month) coaching package paid upfront, with no automatic renewal. Email for current program pricing. You\'ll get the full price, refund and cancellation terms before you pay.',
     linkLabel: 'Request a free intro call',
     link: 'https://coachsalimheyaime.com/?service=balanced-wellness-monthly#contact'
   };
