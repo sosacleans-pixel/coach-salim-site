@@ -116,30 +116,6 @@
   gsap.from('.cta-title span', { yPercent: 100, opacity: 0, rotate: 4, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.cta', start: 'top 65%' } });
 
 
-  /* how it works: pinned step sequence (desktop) */
-  var mm = gsap.matchMedia();
-  // Only build the pinned step sequence on pages that have How it works (/about/).
-  // On other pages the missing trigger made this snap ScrollTrigger span the top of the page,
-  // which pulled #programs anchor jumps back to the top once Programs moved under the hero.
-  if ($('.how') && $('.how-pin')) mm.add('(min-width: 900px)', function () {
-    var steps = $$('.how-step');
-    gsap.set(steps.slice(1), { autoAlpha: 0, y: 80 });
-    var tl = gsap.timeline({ scrollTrigger: { trigger: '.how', start: 'top top', end: '+=240%', scrub: 1, pin: '.how-pin', anticipatePin: 1,
-      snap: { snapTo: 'labels', duration: { min: .2, max: .6 }, ease: 'power2.inOut' } } });
-    tl.addLabel('s0');
-    for (var i = 1; i < steps.length; i++) {
-      tl.to(steps[i - 1], { autoAlpha: 0, y: -60, scale: .96, duration: .4 })
-        .to(steps[i], { autoAlpha: 1, y: 0, duration: .5 }, '<')
-        .to('.how-rail span', { width: ((i + 1) / steps.length * 100) + '%', duration: .6 }, '<')
-        .addLabel('s' + i);
-    }
-    tl.to({}, { duration: .3 });
-    return function () { gsap.set(steps, { clearProps: 'all' }); };
-  });
-  mm.add('(max-width: 899px)', function () {
-    gsap.from('.how-step', { y: 50, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.how-steps', start: 'top 85%' } });
-  });
-
   /* magnetic (desktop) */
   if (fine) {
     $$('.magnetic').forEach(function (b) {
