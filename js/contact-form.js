@@ -308,7 +308,7 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok === true, j: j }; });
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok === true, status: r.status, j: j }; });
     }).then(function (res) {
       if (res.ok) {
         form.reset();
@@ -321,6 +321,8 @@
         try {
           if (typeof window.gaEvent === 'function') window.gaEvent('generate_lead', { form_name: form.getAttribute('data-ga-lead') || 'coach_contact' });
         } catch (err) {}
+      } else if (res.j && res.j.error && /wait a few minutes/i.test(res.j.error)) {
+        showStatus('Please wait a few minutes and try again, or email coachsalimheyaime@gmail.com.');
       } else {
         showStatus('Your message was not sent. Please try again, or email coachsalimheyaime@gmail.com.');
       }

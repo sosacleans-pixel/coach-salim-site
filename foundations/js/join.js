@@ -7,6 +7,8 @@
   var EMAIL = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
   var $ = function (id) { return document.getElementById(id); };
   var btn = $('fd-submit'), status = $('fd-status');
+  var JOIN_COOLDOWN_MS = 20000;
+  var JOIN_COOLDOWN_KEY = 'cs_foundations_join_last';
 
   function setErr(id, msg) { $(id).textContent = msg || ''; }
 
@@ -21,6 +23,15 @@
     if (!ok) return;
     if (form.website && form.website.value) { return; } /* honeypot: pretend success, store nothing */
 
+    try {
+      var last = Number(sessionStorage.getItem(JOIN_COOLDOWN_KEY) || 0);
+      if (last && Date.now() - last < JOIN_COOLDOWN_MS) {
+        status.className = 'fd-status is-err';
+        status.textContent = 'Please wait a few seconds and try again.';
+        return;
+      }
+    } catch (err) {}
+
     btn.disabled = true; status.textContent = 'Opening your program...';
     fetch(cfg.supabaseUrl + '/rest/v1/rpc/foundations_join', {
       method: 'POST',
@@ -28,6 +39,7 @@
       body: JSON.stringify({ p_email: email, p_first_name: name || null, p_source: 'foundations-web' })
     }).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
+      try { sessionStorage.setItem(JOIN_COOLDOWN_KEY, String(Date.now())); } catch (err) {}
       try { localStorage.setItem(cfg.memberKey, JSON.stringify({ t: Date.now(), n: name.slice(0, 60) })); } catch (err) {}
       try { if (typeof window.gaEvent === 'function') window.gaEvent('generate_lead', { form_name: 'foundations_signup', transport_type: 'beacon' }); } catch (err) {}
       window.location.href = '/foundations/app/';

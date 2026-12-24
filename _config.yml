@@ -1,0 +1,12 @@
+# GitHub Pages currently publishes this repository from main /.
+# Jekyll is enabled so these exclude rules keep internal source in git
+# while omitting it from the live site. Public HTML, CSS, JS, images,
+# CNAME, robots.txt, sitemap.xml, and llms.txt stay published.
+exclude:
+  - supabase
+  - scripts
+  - tests
+  - docs
+  - "*.md"
+  - "**/*.md"
+  - _config.yml
