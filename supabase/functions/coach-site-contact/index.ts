@@ -33,6 +33,30 @@ function cors(origin: string | null) {
   };
 }
 
+// Best-effort isolate memory limits. Shared across requests on the same isolate.
+// 8 submissions per IP per 15 minutes, 4 per email per hour.
+const ipHits = new Map<string, number[]>();
+const emailHits = new Map<string, number[]>();
+const IP_LIMIT = 8, IP_WINDOW_MS = 15 * 60 * 1000;
+const EMAIL_LIMIT = 4, EMAIL_WINDOW_MS = 60 * 60 * 1000;
+
+function clientIp(req: Request) {
+  const forwarded = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+  return forwarded || (req.headers.get("cf-connecting-ip") ?? "").trim() || "unknown";
+}
+
+function tooMany(store: Map<string, number[]>, key: string, limit: number, windowMs: number) {
+  const now = Date.now();
+  const recent = (store.get(key) ?? []).filter((t) => now - t < windowMs);
+  if (recent.length >= limit) {
+    store.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  store.set(key, recent);
+  return false;
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   const h = { ...cors(origin), "Content-Type": "application/json" };
@@ -41,6 +65,14 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
   if (req.method !== "POST") return reply(405, { ok: false, error: "Method not allowed" });
   if (!allowed(origin)) return reply(403, { ok: false, error: "Origin not allowed" });
+
+  const ip = clientIp(req);
+  if (tooMany(ipHits, ip, IP_LIMIT, IP_WINDOW_MS)) {
+    return new Response(JSON.stringify({ ok: false, error: "Please wait a few minutes and try again." }), {
+      status: 429,
+      headers: { ...h, "Retry-After": "900" },
+    });
+  }
 
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return reply(400, { ok: false, error: "Invalid request" }); }
@@ -58,6 +90,12 @@ Deno.serve(async (req) => {
   const isPopup = s("form", 20) === "popup";
   if (name.length < 2 || !message) return reply(400, { ok: false, error: "Please add your name and a message." });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return reply(400, { ok: false, error: "Please enter a valid email address." });
+  if (tooMany(emailHits, email.toLowerCase(), EMAIL_LIMIT, EMAIL_WINDOW_MS)) {
+    return new Response(JSON.stringify({ ok: false, error: "Please wait a few minutes and try again." }), {
+      status: 429,
+      headers: { ...h, "Retry-After": "3600" },
+    });
+  }
   const ua = (req.headers.get("user-agent") ?? "").slice(0, 400);
   let host = "";
   try { host = origin ? new URL(origin).hostname : ""; } catch { host = ""; }

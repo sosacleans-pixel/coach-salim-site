@@ -258,6 +258,8 @@
   var honey = form.querySelector('.hp');
   var thanks = document.getElementById('thanks');
   var sending = false;
+  var CONTACT_COOLDOWN_MS = 20000;
+  var CONTACT_COOLDOWN_KEY = 'cs_contact_last';
 
   function showStatus(msg) {
     if (!statusEl) return;
@@ -282,6 +284,13 @@
     e.preventDefault();
     if (sending) return;
     showStatus('');
+    try {
+      var last = Number(sessionStorage.getItem(CONTACT_COOLDOWN_KEY) || 0);
+      if (last && Date.now() - last < CONTACT_COOLDOWN_MS) {
+        showStatus('Please wait a few seconds and try again, or email coachsalimheyaime@gmail.com.');
+        return;
+      }
+    } catch (err) {}
     prepareServiceForSubmit();
     if (!validateForm()) {
       restoreService();
@@ -308,7 +317,7 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok === true, j: j }; });
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok === true, status: r.status, j: j }; });
     }).then(function (res) {
       if (res.ok) {
         form.reset();
@@ -318,9 +327,12 @@
           thanks.classList.add('is-shown');
           thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
+        try { sessionStorage.setItem(CONTACT_COOLDOWN_KEY, String(Date.now())); } catch (err) {}
         try {
           if (typeof window.gaEvent === 'function') window.gaEvent('generate_lead', { form_name: form.getAttribute('data-ga-lead') || 'coach_contact' });
         } catch (err) {}
+      } else if (res.j && res.j.error && /wait a few minutes/i.test(res.j.error)) {
+        showStatus('Please wait a few minutes and try again, or email coachsalimheyaime@gmail.com.');
       } else {
         showStatus('Your message was not sent. Please try again, or email coachsalimheyaime@gmail.com.');
       }
