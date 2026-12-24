@@ -616,3 +616,32 @@ body.home-rd .santosh .santosh-credit a { color: inherit; text-decoration: under
   border-radius: 15px;
   box-shadow: 0 0 0 1px rgba(255, 202, 16, 0.45), 0 10px 24px -8px rgba(0, 0, 0, 0.8);
 }
+
+/* Softer product arrangement */
+#book.csb-book .csb-stage { align-items: center; }
+#book.csb-book .csb-cover img {
+  transform: rotate(-4deg) rotateY(-12deg);
+}
+#book.csb-book .csb-cover:hover img { transform: rotate(-2deg) rotateY(-6deg) translateY(-4px); }
+#book.csb-book .csb-phone {
+  transform: rotate(4deg);
+  margin-top: 18px;
+}
+#book.csb-book .csb-app-id {
+  align-self: center;
+  padding: 8px 14px 8px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+@media (min-width: 1024px) {
+  #book.csb-book .csb-stage { column-gap: 8px; }
+  #book.csb-book .csb-cover { transform: translateY(18px); z-index: 1; }
+  #book.csb-book .csb-demo { transform: translateY(-12px); }
+  #book.csb-book .csb-phone { margin-top: 8px; }
+}
+@media (max-width: 680px) {
+  #book.csb-book .csb-stage { row-gap: 28px; }
+  #book.csb-book .csb-cover { transform: rotate(-2deg); }
+  #book.csb-book .csb-phone { transform: rotate(3deg); }
+}
