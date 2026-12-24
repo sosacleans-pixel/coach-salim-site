@@ -105,7 +105,7 @@
     serviceSelect.hidden = false;
     serviceSelect.disabled = false;
     serviceSelect.name = 'service';
-    serviceSelect.setAttribute('required', 'required');
+    serviceSelect.removeAttribute('required');
   }
 
   function applyServiceFromUrl() {
@@ -196,10 +196,6 @@
 
   function validateService() {
     if (serviceSelect && !serviceSelect.hidden) {
-      if (!serviceSelect.value) {
-        setFieldError(serviceSelect, 'Choose a service or General question.');
-        return false;
-      }
       clearFieldError(serviceSelect);
     }
     return true;
