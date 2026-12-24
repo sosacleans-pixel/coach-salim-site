@@ -14,10 +14,10 @@
 <script src="/js/ga-events.js?v=2" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start Foundational Strength, Free | Coach Salim Heyaime</title>
+<title>Start Free | Coach Salim Heyaime</title>
 <meta name="description" content="Enter your email to start Coach Salim Heyaime's free 2-week Foundational Strength program, his gift if you are just starting. Week 1 is bodyweight only.">
 <link rel="canonical" href="https://coachsalimheyaime.com/foundations/join/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://coachsalimheyaime.com/foundations/join/"><meta property="og:title" content="Start Foundational Strength, Free | Coach Salim Heyaime"><meta property="og:description" content="Enter your email to start Coach Salim Heyaime's free 2-week Foundational Strength program, his gift if you are just starting. Week 1 is bodyweight only."><meta property="og:image" content="https://coachsalimheyaime.com/img/og-1200x630.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://coachsalimheyaime.com/foundations/join/"><meta property="og:title" content="Start Free | Coach Salim Heyaime"><meta property="og:description" content="Enter your email to start Coach Salim Heyaime's free 2-week Foundational Strength program, his gift if you are just starting. Week 1 is bodyweight only."><meta property="og:image" content="https://coachsalimheyaime.com/img/og-1200x630.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e0e0c">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
@@ -25,22 +25,30 @@
 <link rel="preload" href="/fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/css/coach.css?v=17">
-<link rel="stylesheet" href="/foundations/css/foundations.css?v=1">
+<link rel="stylesheet" href="/css/coach.css?v=24">
+<link rel="stylesheet" href="/foundations/css/foundations.css?v=7">
 </head>
-<body>
+<body class="join-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="fd-head">
-  <a class="brand" href="/" aria-label="Coach Salim Heyaime, home" target="_blank" rel="noopener noreferrer"><img src="/img/logo-color.png" alt="Salim Coach" width="160" height="68"></a>
-  <nav aria-label="Primary"><ul>
-    <li class="hide-s"><a href="/foundations/#weeks" target="_blank" rel="noopener noreferrer">The 2 weeks</a></li>
-    <li class="hide-s"><a href="/foundations/#rhythm" target="_blank" rel="noopener noreferrer">Your week</a></li>
-    <li><a class="btn btn-sm" href="/foundations/join/">Start free</a></li>
+<header class="nav">
+  <a class="brand" href="/" aria-label="Coach Salim Heyaime, home" target="_blank" rel="noopener noreferrer"><img src="/img/logo-color.png" alt="Salim Coach" width="200" height="85"></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
+  <nav aria-label="Primary"><ul id="nav-links">
+    <li><a href="/about/" target="_blank" rel="noopener noreferrer">About</a></li>
+    <li><a href="/coaching/" target="_blank" rel="noopener noreferrer">Coaching</a></li>
+    <li><a href="/foundations/" aria-current="page">Start Free</a></li>
+    <li><a href="https://achallengetomove.com/" target="_blank" rel="noopener noreferrer">Book &amp; Programs</a></li>
+    <li><a href="https://santoshretreats.com" target="_blank" rel="noopener noreferrer">Retreats</a></li>
   </ul></nav>
 </header>
 <main id="main" class="fd-join">
   <p class="eyebrow">Free · 2 weeks</p>
   <h1>Start <span class="hl">Week 1</span></h1>
+  <nav class="about-jump fd-jump" aria-label="On this page">
+    <a href="/foundations/#weeks">The 2 weeks</a>
+    <a href="/foundations/#rhythm">Your week</a>
+    <a href="/foundations/join/" aria-current="page">Start free</a>
+  </nav>
   <p class="fd-lede">Enter your email to start. This 2-week program is my gift to you, and Week 1 is bodyweight only, so you can begin today with no equipment.</p>
   <form class="fd-form" id="join-form" novalidate>
     <div><label class="fd-l" for="fd-name">First name (optional)</label><input id="fd-name" name="first_name" type="text" autocomplete="given-name" maxlength="60"></div>
@@ -61,6 +69,7 @@
 </footer>
 <script src="/foundations/js/config.js" defer></script>
 <script src="/foundations/js/join.js" defer></script>
+<script src="/js/coach.js?v=6" defer></script>
 <script src="/js/external-links.js?v=3" defer></script>
 </body>
 </html>
