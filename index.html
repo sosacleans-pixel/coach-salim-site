@@ -69,6 +69,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="css/coach.css?v=21">
 <link rel="stylesheet" href="css/home-redesign.css?v=9">
+<link rel="stylesheet" href="css/coach-book-section.css?v=1">
 </head>
 <body class="home home-rd">
 <a class="skip" href="#main">Skip to content</a>
@@ -77,11 +78,11 @@
   <a class="brand" href="#top" aria-label="Coach Salim Heyaime, home"><img src="img/logo-color.png" alt="Salim Coach" width="200" height="85"></a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
   <nav aria-label="Primary"><ul id="nav-links">
+    <li><a href="/about/" target="_blank" rel="noopener noreferrer">About</a></li>
     <li><a href="coaching/">Coaching</a></li>
     <li><a href="/foundations/" target="_blank" rel="noopener noreferrer">Start Free</a></li>
     <li><a href="https://achallengetomove.com/" target="_blank" rel="noopener noreferrer">Book &amp; Apps</a></li>
     <li><a href="https://santoshretreats.com" target="_blank" rel="noopener noreferrer">Retreats</a></li>
-    <li><a href="/about/" target="_blank" rel="noopener noreferrer">About</a></li>
   </ul></nav>
 </header>
 
@@ -167,38 +168,99 @@
   </div>
 </section>
 
-<!-- 3. BOOK & APPS (one compact band: the book, its companion app and the other A Challenge to Move apps) -->
-<section class="book-sec book-apps" id="book" aria-labelledby="book-title"><span id="challenge-hub" class="anchor-alias" aria-hidden="true"></span>
-  <div class="wrap ba-grid">
-    <picture class="book-art"><source srcset="img/book-cover.webp" type="image/webp"><img src="img/book-cover.jpg" alt="A Challenge to Move book cover: Your 22-Day Roadmap to Move Better and Feel Better, by Salim Heyaime" width="625" height="1000" loading="lazy"></picture>
-    <div class="ba-cols">
-      <div class="book-copy">
-        <p class="eyebrow eyebrow-light">The book by Coach Salim</p>
-        <h2 class="h2" id="book-title">A Challenge to Move</h2>
-        <p class="book-sub">Your 22-Day Roadmap to Move Better and Feel Better</p>
-        <p class="book-text">A paperback you can read on your own: 7 minutes of movement a day, no equipment, with mindset shifts and habit science built in. It is for beginners, people coming back after a break, or anyone who wants a fresh start.</p>
-        <p class="book-includes"><span>Includes</span> the companion app, the <strong><span class="nowrap">22-Day /</span> <span class="nowrap">7-Minute</span> Workout Challenge</strong>: guided 7-minute workouts, a 22-day calendar and a built-in exercise and rest timer.</p>
-        <div class="book-cta">
-          <a class="btn magnetic" href="https://www.amazon.com/dp/B0HN22P5F4?tag=jorgesheyaime-20" target="_blank" rel="noopener noreferrer">Get the book on Amazon</a>
-          <p class="amz-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
-        </div>
+<!-- 3. BOOK & APPS (dark product showcase: the book, an interactive demo of its companion app, and a link to all A Challenge to Move apps) -->
+<section class="book-sec csb-book" id="book" aria-labelledby="book-title"><span id="challenge-hub" class="anchor-alias" aria-hidden="true"></span>
+  <div class="wrap csb-grid">
+    <div class="csb-copy">
+      <p class="csb-eyebrow">The book by Coach Salim</p>
+      <h2 class="csb-title" id="book-title">A Challenge <span class="csb-nw">to Move</span></h2>
+      <p class="csb-sub">Your 22-Day Roadmap to Move Better and Feel Better</p>
+      <p class="csb-hook">Build the habit of movement with just <strong>7 minutes a day</strong>. No gym, no equipment, just a plan you can stick to.</p>
+      <ul class="csb-metrics" aria-label="The program at a glance">
+        <li><b>7</b> min/day</li>
+        <li><b>22</b> days</li>
+        <li><b>12</b> no-equipment moves</li>
+      </ul>
+      <ul class="csb-benefits">
+        <li><strong>12 no-equipment moves</strong>, each with modifications for your level</li>
+        <li>A <strong>22-day tracker and daily journal</strong> to keep you accountable</li>
+        <li>The <strong><span class="csb-nw">22-Day /</span> <span class="csb-nw">7-Minute</span> Workout Challenge</strong> companion app is included with the paperback</li>
+      </ul>
+      <div class="csb-actions">
+        <a class="csb-btn csb-btn-primary magnetic" href="https://www.amazon.com/dp/B0HN22P5F4?tag=jorgesheyaime-20" target="_blank" rel="noopener noreferrer">Get the book on Amazon</a>
+        <a class="csb-btn csb-btn-ghost" href="https://achallengetomove.com/book/try/" target="_blank" rel="noopener noreferrer">Try Day 1 free</a>
       </div>
-      <div class="ba-apps" aria-labelledby="apps-title">
-        <div class="apps-copy">
-        <p class="eyebrow">The apps</p>
-        <h2 class="h2" id="apps-title">A Challenge to Move <span class="hl">apps and programs</span></h2>
-        <p class="lede">Guided challenge apps for training and habits, from Coach Salim, on the A Challenge to Move website. Most are separate from the book, and you can use them with or without it.</p>
-        <a class="btn btn-ink" href="https://achallengetomove.com/" target="_blank" rel="noopener noreferrer">Explore the apps <span aria-hidden="true">&#8599;</span></a>
-        </div>
-        <ul class="apps-list" aria-label="Apps and programs on achallengetomove.com">
-        <li><b>22-Day / 7-Minute Workout Challenge</b><span>Companion app included with the book</span></li>
-        <li><b>5K and 10K plans</b><span>Walk to your first 5K, then run it faster or go to 10K</span></li>
-        <li><b>5K to Half Marathon</b><span>Build from 5K to 13.1 miles</span></li>
-        <li><b>30-Day Whole Food Plan</b><span>Whole-food eating, one step at a time</span></li>
-        <li><b>75 Adaptive</b><span>Show up every day, your way</span></li>
-        <li><b>75 All-In</b><span>One easy session every day for 75 days</span></li>
-        </ul>
-      </div>
+      <p class="csb-meta"><a class="csb-hub-link" href="https://achallengetomove.com/" target="_blank" rel="noopener noreferrer">See all A Challenge to Move apps <span aria-hidden="true">&#8599;</span></a></p>
+      <p class="amz-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+
+    <div class="csb-stage">
+      <a class="csb-cover" href="https://www.amazon.com/dp/B0HN22P5F4?tag=jorgesheyaime-20" target="_blank" rel="noopener noreferrer" aria-label="Get the book, A Challenge to Move, on Amazon">
+        <picture>
+          <source srcset="img/book-cover.webp" type="image/webp">
+          <img src="img/book-cover.jpg" width="625" height="1000" alt="A Challenge to Move book cover: Your 22-Day Roadmap to Move Better and Feel Better, by Salim Heyaime" decoding="async" loading="lazy">
+        </picture>
+      </a>
+
+          <div class="csb-demo" data-ba-demo>
+            <div class="csb-tabs" role="tablist" aria-label="Choose a screen of the app demo">
+              <button class="csb-tab" role="tab" type="button" id="ba-tab-workout" aria-controls="ba-panel-workout" aria-selected="true">Guided workout</button>
+              <button class="csb-tab" role="tab" type="button" id="ba-tab-timer" aria-controls="ba-panel-timer" aria-selected="false" tabindex="-1">Timer</button>
+              <button class="csb-tab" role="tab" type="button" id="ba-tab-calendar" aria-controls="ba-panel-calendar" aria-selected="false" tabindex="-1">22-day calendar</button>
+            </div>
+            <div class="csb-phone">
+              <div class="csb-screen">
+                <div class="csb-app-bar">
+                  <img src="img/book-app/companion-icon.svg" width="22" height="22" alt="" decoding="async" loading="lazy">
+                  <span>22-Day / 7-Minute Workout Challenge</span>
+                </div>
+
+                <div class="csb-panel" role="tabpanel" id="ba-panel-workout" aria-labelledby="ba-tab-workout" data-ba-panel>
+                  <div class="csb-live-head"><span>Move 6 / 12</span><span>3:54 left</span></div>
+                  <div class="csb-live-bar" aria-hidden="true"><i></i></div>
+                  <p class="csb-kicker csb-live-phase"><span class="csb-live-dot" aria-hidden="true"></span>Work</p>
+                  <img class="csb-ex-img" src="img/book-app/06-squats.jpg" width="1024" height="1024" alt="Illustration of the Squats exercise" loading="lazy" decoding="async">
+                  <p class="csb-ex-name">Squats</p>
+                  <p class="csb-live-count">0:24</p>
+                  <div class="csb-live-controls" aria-hidden="true"><span class="csb-live-pause">Pause</span><span class="csb-live-skip">Skip</span></div>
+                  <p class="csb-app-foot">Guided workouts in Salim&rsquo;s recorded voice</p>
+                </div>
+
+                <div class="csb-panel" role="tabpanel" id="ba-panel-timer" aria-labelledby="ba-tab-timer" data-ba-panel hidden>
+                  <p class="csb-kicker">Exercise &amp; rest timer</p>
+                  <div class="csb-timer" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" width="112" height="112">
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="#2a2f3a" stroke-width="8"/>
+                      <circle cx="60" cy="60" r="52" fill="none" stroke="#ffca10" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="82" transform="rotate(-90 60 60)"/>
+                    </svg>
+                    <span class="csb-timer-num">30</span>
+                  </div>
+                  <p class="csb-phase">Work</p>
+                  <p class="csb-ex-name">Jumping Jacks</p>
+                  <div class="csb-next">
+                    <img src="img/book-app/02-wall-sit.png" width="40" height="40" alt="" loading="lazy" decoding="async">
+                    <span><small>Next up</small>Wall Sit</span>
+                  </div>
+                  <p class="csb-app-foot">Countdown for every move and rest</p>
+                </div>
+
+                <div class="csb-panel" role="tabpanel" id="ba-panel-calendar" aria-labelledby="ba-tab-calendar" data-ba-panel hidden>
+                  <p class="csb-kicker">Calendar check-off</p>
+                  <p class="csb-ex-name">Days</p>
+                  <ol class="csb-cal" aria-label="22 day calendar">
+                    <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li>
+                  </ol>
+                  <p class="csb-streak">Streak starts when you show up</p>
+                  <div class="csb-focus">
+                    <small>This focus</small>
+                    <span>Why did you pick up this challenge? Write your &ldquo;why&rdquo; in your own words.</span>
+                  </div>
+                  <p class="csb-app-foot">Mark off each day you complete</p>
+                </div>
+              </div>
+            </div>
+            <p class="csb-demo-cap">Included companion app demo. Tap a tab to preview.</p>
+          </div>
     </div>
   </div>
 </section>
@@ -241,10 +303,10 @@
 <section class="santosh" aria-labelledby="santosh-h">
   <div class="santosh-inner">
     <img class="santosh-icon" src="img/santosh-icon-256.webp" alt="" width="64" height="64" loading="lazy">
-    <p class="eyebrow">Sister brand · a dba of Coach Salim Heyaime LLC</p>
     <h2 class="h2" id="santosh-h">Need a full reset? <span class="hl">Santosh Retreats.</span></h2>
     <p>Immersive wellness retreats with movement, meditation, breathwork, nature, good food and community, curated by Coach Salim.</p>
     <a class="btn btn-light magnetic" href="https://santoshretreats.com/" target="_blank" rel="noopener noreferrer">Explore Santosh Retreats</a>
+    <p class="santosh-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Cabarete,_Dominican_Republic_(8644953576).jpg" target="_blank" rel="noopener noreferrer">Alex Proimos</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a></p>
   </div>
 </section>
 
@@ -298,6 +360,7 @@
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/coach.js?v=5" defer></script>
+<script src="js/book-app-demo.js?v=1" defer></script>
 <script src="js/contact-form.js" defer></script>
 <script src="/js/external-links.js?v=3" defer></script>
 </body>
