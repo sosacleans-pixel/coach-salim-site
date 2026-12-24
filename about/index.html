@@ -30,6 +30,69 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ProfessionalService",
+      "@id": "https://coachsalimheyaime.com/#business",
+      "name": "Coach Salim Heyaime LLC",
+      "alternateName": "Coach Salim Heyaime",
+      "url": "https://coachsalimheyaime.com",
+      "email": "coachsalimheyaime@gmail.com",
+      "description": "Online strength, mobility and nutrition coaching in English and Spanish, plus in-person training in Salt Lake County, Utah.",
+      "image": "https://coachsalimheyaime.com/img/og-1200x630.jpg",
+      "logo": "https://coachsalimheyaime.com/img/logo-color.png",
+      "knowsLanguage": ["en", "es"],
+      "sameAs": [
+        "https://www.instagram.com/coachsalimheyaime/",
+        "https://www.youtube.com/@CoachSalimHeyaime"
+      ],
+      "areaServed": [
+        { "@type": "State", "name": "Utah" },
+        { "@type": "Place", "name": "Online" },
+        { "@type": "Country", "name": "USA" },
+        { "@type": "Place", "name": "Worldwide" }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://coachsalimheyaime.com/#salim",
+      "name": "Salim Heyaime",
+      "alternateName": "Coach Salim Heyaime",
+      "jobTitle": "Coach",
+      "url": "https://coachsalimheyaime.com/about/",
+      "worksFor": { "@id": "https://coachsalimheyaime.com/#business" },
+      "knowsLanguage": ["en", "es"],
+      "knowsAbout": [
+        "functional strength coaching",
+        "strength and conditioning",
+        "mobility and movement quality",
+        "nutrition coaching",
+        "yoga and breathwork",
+        "endurance training",
+        "habit building and accountability"
+      ],
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "name": "Functional Strength Coach (CFSC Level 1 and Level 2)" },
+        { "@type": "EducationalOccupationalCredential", "name": "USA Triathlon Associate Coach" },
+        { "@type": "EducationalOccupationalCredential", "name": "NASM Nutrition Coach" },
+        { "@type": "EducationalOccupationalCredential", "name": "ISSA Yoga Instructor" },
+        { "@type": "EducationalOccupationalCredential", "name": "FMS Level 1" },
+        { "@type": "EducationalOccupationalCredential", "name": "NESTA Biomechanics Specialist (BMS)" },
+        { "@type": "EducationalOccupationalCredential", "name": "AHA BLS Instructor" },
+        { "@type": "EducationalOccupationalCredential", "name": "AHA First Aid" }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/salimheyaime",
+        "https://www.instagram.com/coachsalimheyaime/",
+        "https://www.youtube.com/@CoachSalimHeyaime"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://coachsalimheyaime.com/about/#webpage",
+      "url": "https://coachsalimheyaime.com/about/",
+      "name": "About Coach Salim Heyaime, How Coaching Works and FAQ",
+      "about": { "@id": "https://coachsalimheyaime.com/#salim" }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://coachsalimheyaime.com/about/#faq",
       "mainEntity": [
@@ -102,7 +165,7 @@
           "name": "Do you coach in Spanish?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Online coaching is available in English and Spanish across the USA and Worldwide."
+            "text": "Yes. Online coaching is available in English and Spanish across the USA and Worldwide. Read more about online coaching in English and Spanish, coaching en español, and how online coaching works."
           }
         }
       ],
@@ -136,7 +199,7 @@
 <link rel="preload" href="/fonts/Anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/css/coach.css?v=23">
+<link rel="stylesheet" href="/css/coach.css?v=24">
 </head>
 <body class="about-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -155,7 +218,7 @@
 
 <main id="main">
 <section class="about-hero" id="top" aria-labelledby="about-page-title">
-  <h1 class="h2" id="about-page-title"><a href="#about">About Coach Salim</a><br><a href="#how-it-works">How coaching works</a><br><a href="#faq">FAQ and</a><br><a class="hl" href="#reviews">Client reviews</a></h1>
+  <h1 class="h2" id="about-page-title">About Coach Salim Heyaime</h1>
   <nav class="about-jump" aria-label="On this page">
     <a href="#about">About</a>
     <a href="#how-it-works">How It Works</a>
@@ -207,7 +270,7 @@
     <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="f6">I'm on a GLP-1 medication. Can you help?<i></i></button></h3><div id="f6" hidden><p>Coach Salim is a NESTA-certified GLP-1 Exercise Specialist. Training focuses on preserving strength and building habits, and it works alongside your medical provider's guidance, never in place of it.</p></div></div>
     <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="f7">I'm visiting Utah. Can we train?<i></i></button></h3><div id="f7" hidden><p>Yes. Visiting clients can book sessions, multi-session packages, or half- and full-day experiences like trail runs, hikes and rides, and training can come to your lodging.</p></div></div>
     <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="f8">Do you train clients in person in Utah?<i></i></button></h3><div id="f8" hidden><p>Yes. Coach Salim is based in Utah and trains in person at gyms, home gyms, trails and mountains across Salt Lake County and beyond, plus online coaching in English and Spanish across the USA and Worldwide.</p></div></div>
-    <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="f9">Do you coach in Spanish?<i></i></button></h3><div id="f9" hidden><p>Yes. Online coaching is available in English and Spanish across the USA and Worldwide.</p></div></div>
+    <div class="acc-item"><h3><button type="button" aria-expanded="false" aria-controls="f9">Do you coach in Spanish?<i></i></button></h3><div id="f9" hidden><p>Yes. Online coaching is available in English and Spanish across the USA and Worldwide. Read more about <a href="/online-coaching-english-spanish/">online coaching in English and Spanish</a>, <a href="/coaching-en-espanol/" lang="es">coaching en español</a>, and <a href="/how-online-coaching-works/">how online coaching works</a>.</p></div></div>
   </div>
 </section>
 
