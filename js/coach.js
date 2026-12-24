@@ -71,7 +71,7 @@
       e.preventDefault();
       // Home redesign preview: land the target just below the fixed header (scroll-margin is not applied by these jumps).
       var navH = ($('.nav') || {}).offsetHeight || 0;
-      var off = document.body.classList.contains('home-rd') && id !== '#top' && id !== '#main' ? -(navH + 16) : 0;
+      var off = (document.body.classList.contains('home-rd') || document.body.classList.contains('about-page')) && id !== '#top' && id !== '#main' ? -(navH + 16) : 0;
       if (lenis) lenis.scrollTo(t, { duration: 1.3, offset: off }); else if (off) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY + off, behavior: reduce ? 'auto' : 'smooth' }); else t.scrollIntoView({ behavior: 'smooth' });
     });
   });
