@@ -33,6 +33,7 @@
   var member = null;
   try { member = JSON.parse(localStorage.getItem(cfg.memberKey) || 'null'); } catch (e) {}
   if (!member) {
+    document.body.classList.add('is-gated');
     root.appendChild(el('div', { class: 'gate' }, [
       el('p', { class: 'eyebrow', text: 'Foundational Strength' }),
       el('h1', { class: 'app-h1', text: 'Enter your email to start' }),

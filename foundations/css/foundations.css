@@ -25,6 +25,16 @@
 .fd-photo{border-radius:var(--r);overflow:hidden;max-width:420px;justify-self:center;width:100%}
 .fd-photo img{width:100%;height:auto}
 @media (min-width:900px){.fd-hero{grid-template-columns:1.25fr .75fr;gap:64px}}
+/* Mobile: keep the primary Start the free program button fully above the 390x844 fold. */
+@media (max-width:899px){
+  .foundations-page .fd-hero{padding-top:108px;gap:18px;padding-bottom:40px}
+  .foundations-page .fd-hero .eyebrow{margin-bottom:10px;letter-spacing:.12em}
+  .foundations-page .fd-pills{gap:8px;margin:0 0 12px}
+  .foundations-page .fd-hero h1{margin:0 0 12px}
+  .foundations-page .fd-jump{margin:0 0 12px}
+  .foundations-page .fd-hero .fd-sub{margin:0 0 10px}
+  .foundations-page .fd-cta-row{margin-top:16px}
+}
 .fd-pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
 .fd-pill{border:1px solid rgba(244,241,234,.35);border-radius:999px;padding:7px 14px;font:700 13px/1.2 var(--f-b);letter-spacing:.04em}
 .fd-pill.is-volt{background:var(--volt);color:var(--ink);border-color:var(--volt)}

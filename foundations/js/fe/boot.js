@@ -33,6 +33,12 @@ export async function start(adapter, env = {}) {
   const lang = adapter.lang(storage, loc.search);
   if (mode === "live" && !liveAllowed(lang)) return null;
   if (mode === "off") return null;
+  // Signed-out Foundations visitors see the email gate. Keep the streak panel off that screen.
+  if (adapter?.app === "foundations") {
+    let member = null;
+    try { member = JSON.parse(storage.getItem("cs_foundations_member_v1") || "null"); } catch { member = null; }
+    if (!member) return null;
+  }
   return boot(adapter, api, mode, first, { storage, lang, loc, perm: env.perm });
 }
 
@@ -43,13 +49,17 @@ function boot(adapter, api, mode, knownStatus, { storage, lang, perm: permIn }) 
   if (mode === "live") host.classList.add("fe-live"); // live: no "Preview" tags
   document.body.appendChild(host);
   const btn = `<button class="fe-btn" type="button" id="fe-open" style="background:#222;color:#FFC700;border:1px solid #FFC700">${T(adapter.app, lang, "settings", "settings_title")}</button>`;
-  host.innerHTML = `<button type="button" id="fe-toggle" aria-expanded="true" style="display:block;width:100%;max-width:480px;margin:0 auto 6px;background:#000;color:#FFC700;border:1px solid #FFC700;border-radius:10px;padding:8px;font-weight:700;font-size:14px"></button><div id="fe-body"><div id="fe-new"></div><div id="fe-ask"></div><div id="fe-card"></div>${api ? `<div style="max-width:480px;margin:10px auto 0">${btn}</div><div id="fe-settings" style="margin-top:10px"></div>` : ""}</div>`;
+  host.innerHTML = `<button type="button" id="fe-toggle" aria-expanded="false" style="display:block;width:100%;max-width:480px;margin:0 auto 6px;background:#000;color:#FFC700;border:1px solid #FFC700;border-radius:10px;padding:8px;font-weight:700;font-size:14px"></button><div id="fe-body" hidden><div id="fe-new"></div><div id="fe-ask"></div><div id="fe-card"></div>${api ? `<div style="max-width:480px;margin:10px auto 0">${btn}</div><div id="fe-settings" style="margin-top:10px"></div>` : ""}</div>`;
   const perm = () => permIn ?? (window.Notification ? Notification.permission : "denied");
   const body = host.querySelector("#fe-body"), toggle = host.querySelector("#fe-toggle");
   const setOpen = (open) => { body.hidden = !open; toggle.setAttribute("aria-expanded", String(open)); };
   let current = 0;
   const label = () => { toggle.textContent = T(adapter.app, lang, "in_app", "streak_card_label") + " " + current; };
-  toggle.onclick = () => setOpen(body.hidden);
+  toggle.onclick = () => {
+    setOpen(body.hidden);
+    // Record the one-time notice as seen only after the person opens the panel and the notice is on screen.
+    if (!body.hidden && host.querySelector('[data-fe="streak-notice"]') && !storage.getItem(K.notice)) storage.setItem(K.notice, String(Date.now()));
+  };
   const drawCard = () => {
     const today = adapter.today(Date.now());
     const acts = adapter.collect(storage, Date.now(), today).map((r) => ({ date: r.date, kind: r.kind || "done", repairFor: r.repairFor, itemsMissed: r.itemsMissed }));
@@ -64,18 +74,17 @@ function boot(adapter, api, mode, knownStatus, { storage, lang, perm: permIn }) 
     if (!api) return;
     // Attorney M2: show the one-time notice BEFORE the first upload. The sync below runs only after the card is on screen (it does not wait for a tap).
     const st = knownStatus ?? await api.status();
-    mountStreakNotice(host.querySelector("#fe-new"), { adapter, status: st.ok ? st.data : null, lang, preview: mode === "preview", seen: !!storage.getItem(K.notice), onShown: (t) => { if (mode !== "preview" || st.data?.enabled) storage.setItem(K.notice, String(t)); } }); // a preview with the server flag off never records the notice as seen
-    if (!storage.getItem(K.notice)) { setOpen(true); return; }   // Attorney M2: no card on screen yet, so no upload
+    mountStreakNotice(host.querySelector("#fe-new"), { adapter, status: st.ok ? st.data : null, lang, preview: mode === "preview", seen: !!storage.getItem(K.notice), onShown: () => {} }); // notice is marked seen when the person opens the collapsed panel
+    if (!storage.getItem(K.notice)) { return; }   // Attorney M2: no upload until the notice has been on screen. Panel stays collapsed until the person opens it.
     const r = await syncDays(api, storage, adapter);
     const p = r.status?.prefs;
     if (r.status?.enabled && (p?.push_opt_in || p?.email_opt_in) && (p?.lang ?? "en") !== lang) await api.savePrefs({ lang }); // never before opt-in: that would create a server record for someone who has opted in to nothing
     const dismissedAt = Number(storage.getItem(K.ask)) || 0;
-    const shown = mountPushAsk(host.querySelector("#fe-ask"), { adapter, status: r.status, doneDays, perm: perm(), dismissedAt, api, lang, onDismiss: (t) => storage.setItem(K.ask, String(t)),
+    mountPushAsk(host.querySelector("#fe-ask"), { adapter, status: r.status, doneDays, perm: perm(), dismissedAt, api, lang, onDismiss: (t) => storage.setItem(K.ask, String(t)),
       askPush: (a) => askPush(a, globalThis, { tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang }), onDone: () => { knownStatus = null; run(); } });
-    setOpen(mode === "preview" || shown || !!host.querySelector("#fe-new").innerHTML);
   };
-  if (!api) { mountStreakNotice(host.querySelector("#fe-new"), { adapter, status: null, lang, preview: mode === "preview", seen: !!storage.getItem(K.notice), onShown: (t) => storage.setItem(K.notice, String(t)) }); setOpen(mode === "preview" || !!host.querySelector("#fe-new").innerHTML); }
-  else { setOpen(mode === "preview"); run(); }
+  if (!api) { mountStreakNotice(host.querySelector("#fe-new"), { adapter, status: null, lang, preview: mode === "preview", seen: !!storage.getItem(K.notice), onShown: () => {} }); setOpen(false); }
+  else { setOpen(false); run(); }
   if (api) host.querySelector("#fe-open").onclick = () => { const s = host.querySelector("#fe-settings"); if (s.innerHTML) { s.innerHTML = ""; return; } mountSettings(s, { adapter, api, doneDays, perm, lang, askPush: (a) => askPush(a, globalThis, { tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang }), onChange: () => { knownStatus = null; run(); } }); };
   // the app is a single page: keep the card and the upload current as people complete days
   let t; const later = () => { clearTimeout(t); t = setTimeout(() => { knownStatus = null; run(); }, 800); };
