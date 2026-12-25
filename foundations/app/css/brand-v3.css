@@ -66,9 +66,24 @@ a { text-decoration-color: var(--v3-accent); }
 /* Legal links on the app entry screen and program screens (Step 5 Bolt 1, B1-U3). */
 .app-legal { color: var(--v3-muted); font-size: 0.9em; margin: 28px 0 0; }
 .app-legal a { color: var(--v3-deep); text-decoration: underline; text-underline-offset: 3px; }
-/* The live streak card (#fe-preview) is fixed over the bottom of the app (about 317 px on mobile, 282 px on desktop),
-   so leave enough room below the legal links to scroll them clear of it. */
-.app-main { padding-bottom: 360px; }
+/* Signed-out gate: never show the streak panel over the Start free button. */
+body.is-gated #fe-preview,
+body:has(.gate) #fe-preview { display: none !important; }
+/* Collapsed streak bar sits at the bottom. Leave room so Week 2 and legal links can scroll clear of it.
+   Expanded, the card is taller, so keep the original clearance. */
+.app-main { padding-bottom: 120px; }
+body:has(#fe-body:not([hidden])) .app-main { padding-bottom: 360px; }
+/* Workout screens keep the rest timer at the bottom. Dock the collapsed streak bar under the header
+   so it never covers the timer or the workout content. Inline bottom:0 needs !important. */
+body:has(#timer:not([hidden])) #fe-preview {
+  top: 76px !important;
+  bottom: auto !important;
+}
+body:has(#timer:not([hidden])) .app-main { padding-top: 88px; }
+@media (max-width: 640px) {
+  body:has(#timer:not([hidden])) #fe-preview { top: 76px !important; }
+  body:has(#timer:not([hidden])) .app-main { padding-top: 96px; }
+}
 
 /* Step 5 Bolt 3 (B3-U3): mobile tap targets at least 44 px for the header app link, legal links and the streak card button. Layout and copy unchanged. */
 @media (max-width: 640px) {
