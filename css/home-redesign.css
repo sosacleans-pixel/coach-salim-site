@@ -149,7 +149,7 @@ body.home-rd .home-about-copy .btn{margin-top:8px}
 @media (max-width:899px){body.home-rd .home-about-art{max-width:320px}}
 
 /* CONTACT */
-body.home-rd .cta{padding:0 var(--pad) var(--sec-y);background:var(--paper)}
+body.home-rd .cta{padding:var(--sec-y) var(--pad);background:var(--paper)}
 body.home-rd .cta-inner{max-width:var(--max);margin:0 auto;border-radius:24px;padding:clamp(48px,6vw,88px) var(--pad)}
 body.home-rd .cta-title{font:800 clamp(44px,7vw,92px)/1 var(--f-b);letter-spacing:-.035em;text-transform:none}
 body.home-rd .cta .btn-dark{--bg:var(--ink);--fg:var(--y);border-color:var(--ink);box-shadow:none}
