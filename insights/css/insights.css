@@ -1,0 +1,65 @@
+/* Insights hub and shared card styles for coachsalimheyaime.com */
+.insights-page{background:#0e0e0c;color:#f4f1ea}
+.insights-page .nav{color:#f4f1ea}
+.ins-hero{max-width:1200px;margin:0 auto;padding:clamp(128px,16vw,180px) var(--pad) 28px}
+.ins-hero h1{font:800 clamp(36px,5vw,64px)/1.05 var(--f-b);letter-spacing:-.03em;margin:0 0 16px}
+.ins-hero .ins-lede{max-width:62ch;color:#d9d5ca;font-size:clamp(16px,1.2vw,19px);margin:0 0 14px}
+.ins-note{max-width:68ch;color:#cfcabd;font-size:15px;margin:0}
+.ins-filters{display:flex;flex-wrap:wrap;gap:10px;max-width:1200px;margin:0 auto;padding:8px var(--pad) 28px}
+.ins-filters button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(244,241,234,.35);background:transparent;color:#f4f1ea;font:800 13px/1 var(--f-b);letter-spacing:.08em;text-transform:uppercase}
+.ins-filters button[aria-pressed=true]{background:#ffca10;color:#0e0e0c;border-color:#ffca10}
+.ins-grid{display:grid;gap:22px;max-width:1200px;margin:0 auto;padding:0 var(--pad) 80px}
+@media (min-width:900px){.ins-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ins-card{display:flex;flex-direction:column;min-height:440px;border:0;padding:0;text-align:left;cursor:pointer;border-radius:22px;overflow:hidden;color:#fff;background:#141414;text-decoration:none}
+.ins-card:focus-visible{outline:3px solid #ffca10;outline-offset:3px}
+.ins-card[hidden]{display:none !important}
+
+/* Research cards */
+.ins-research{position:relative;isolation:isolate;min-height:460px;justify-content:flex-end}
+.ins-research img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ins-research::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,8,8,.18) 0%,rgba(8,8,8,.28) 38%,rgba(10,10,10,.88) 68%,#070707 100%)}
+.ins-mark{position:absolute;top:16px;left:16px;font:800 11px/1 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.ins-research-body{position:relative;padding:22px 20px 22px}
+.ins-stat{margin:0 0 14px;font:800 clamp(22px,2vw,28px)/1.15 var(--f-b);letter-spacing:-.02em;color:#fff}
+.ins-rule{display:block;height:1px;background:rgba(255,255,255,.85);margin:0 0 12px;border:0}
+.ins-takeaway{margin:0;color:#f2f2f2;font-size:14px;line-height:1.45}
+
+/* Mindset quote cards */
+.ins-mindset{background:#141414;border:1px solid rgba(255,255,255,.12);padding:28px 24px 22px;justify-content:space-between;min-height:460px}
+.ins-quote{margin:0;font:500 clamp(24px,2.1vw,30px)/1.28 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;color:#fff}
+.ins-attr{display:block;margin:22px 0 0;font:800 12px/1.3 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#f4f1ea}
+.ins-mindset .ins-mark-foot{display:block;margin-top:18px;font:800 11px/1 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#cfcabd}
+
+/* Detail dialog */
+.ins-dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:#141414;color:#f4f1ea}
+.ins-dialog::backdrop{background:rgba(0,0,0,.72)}
+.ins-dialog-inner{padding:22px 22px 28px;overflow:auto;max-height:calc(100vh - 24px)}
+.ins-dialog-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+.ins-dialog-kicker{margin:0;font:800 12px/1 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#ffca10}
+.ins-close{min-width:44px;min-height:44px;border-radius:999px;border:1px solid rgba(244,241,234,.35);background:transparent;color:#f4f1ea;font:800 14px/1 var(--f-b)}
+.ins-dialog h2{font:800 clamp(26px,3vw,36px)/1.15 var(--f-b);letter-spacing:-.02em;margin:0 0 14px;color:#fff}
+.ins-dialog .ins-quote{margin:0 0 12px}
+.ins-dialog p{margin:0 0 14px;color:#e6e2d6;line-height:1.6}
+.ins-source{display:inline-flex;align-items:center;min-height:44px;color:#ffca10;font-weight:800}
+.ins-source[hidden],.ins-cta[hidden],#ins-dialog-quote[hidden],#ins-dialog-attr[hidden],#ins-dialog-takeaway[hidden],#ins-source-wrap[hidden]{display:none !important}
+.ins-dialog.is-mindset h2{font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;font-weight:500;letter-spacing:0}
+.ins-cta{margin-top:8px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#101010}
+.ins-cta img{width:100%;height:220px;object-fit:cover;object-position:center 18%}
+.ins-cta-copy{padding:18px 18px 20px}
+.ins-cta-copy p{margin:0 0 14px}
+.ins-cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.ins-cta-row .btn{min-height:44px}
+.insights-page .btn-ghost{color:#f4f1ea}
+
+/* Homepage preview */
+.home-insights{padding:var(--sec-y,72px) var(--pad);background:#f5f6f3;border-top:1px solid #e3e5df;scroll-margin-top:128px}
+.home-insights-inner{max-width:1200px;margin:0 auto}
+.home-insights-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px;align-items:end;margin-bottom:28px}
+.home-insights-head p{margin:10px 0 0;max-width:54ch;color:#4f514a}
+.home-insights .ins-grid{padding:0;max-width:none}
+.home-insights-more{margin:24px 0 0}
+.home-insights-more a{font-weight:800;color:#14140f;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#ffca10;text-underline-offset:5px}
+@media (max-width:899px){
+  .ins-card,.ins-research,.ins-mindset{min-height:400px}
+  .ins-research-body{padding:18px 16px 18px}
+}
