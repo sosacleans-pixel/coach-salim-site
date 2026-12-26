@@ -41,7 +41,11 @@
       if (!r.ok) throw new Error('http ' + r.status);
       try { sessionStorage.setItem(JOIN_COOLDOWN_KEY, String(Date.now())); } catch (err) {}
       try { localStorage.setItem(cfg.memberKey, JSON.stringify({ t: Date.now(), n: name.slice(0, 60) })); } catch (err) {}
-      try { if (typeof window.gaEvent === 'function') window.gaEvent('generate_lead', { form_name: 'foundations_signup', transport_type: 'beacon' }); } catch (err) {}
+      try {
+        var leadParams = { form_name: 'foundations_signup', transport_type: 'beacon' };
+        if (typeof window.gaEvent === 'function') window.gaEvent('generate_lead', leadParams);
+        else if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', leadParams);
+      } catch (err) {}
       window.location.href = '/foundations/app/';
     }).catch(function () {
       btn.disabled = false;
