@@ -330,7 +330,13 @@
         }
         try { sessionStorage.setItem(CONTACT_COOLDOWN_KEY, String(Date.now())); } catch (err) {}
         try {
-          if (typeof window.gaEvent === 'function') window.gaEvent('generate_lead', { form_name: form.getAttribute('data-ga-lead') || 'coach_contact' });
+          var leadParams = {
+            form_name: form.getAttribute('data-ga-lead') || 'coach_contact',
+            service: payload.service || '',
+            transport_type: 'beacon'
+          };
+          if (typeof window.gaEvent === 'function') window.gaEvent('generate_lead', leadParams);
+          else if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', leadParams);
         } catch (err) {}
       } else if (res.j && res.j.error && /wait a few minutes/i.test(res.j.error)) {
         showStatus('Please wait a few minutes and try again, or email coachsalimheyaime@gmail.com.');
